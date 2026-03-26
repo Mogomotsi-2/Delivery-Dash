@@ -15,17 +15,17 @@ public class GameManager : MonoBehaviour
     public GameManagerScript gameManager;
     void Awake()
     {
-        // Automatically find the panel by tag if you haven't dragged it in
+        
         if (GameoverPanel == null)
             GameoverPanel = GameObject.FindGameObjectWithTag(panelTag);
 
         if (GameoverPanel != null)
             GameoverPanel.SetActive(false);
 
-        Time.timeScale = 1f; // Ensure game is unpaused at start
+        Time.timeScale = 1f; 
     }
 
-    // This is the "Bridge" between the Taxi and the Game Over screen
+  
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag(playerTag))

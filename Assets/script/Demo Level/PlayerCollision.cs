@@ -2,7 +2,7 @@
 
 using UnityEngine;
 
-public class PlayerCollision : MonoBehaviour
+public class PlayerCollision2D : MonoBehaviour
 {
     void OnCollisionEnter2D(Collision2D collision)
     {

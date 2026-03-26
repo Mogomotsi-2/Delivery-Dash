@@ -35,7 +35,7 @@ public class PlayerMove : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // Only reset jumps if touching the ground
+        // Only reset the jump if touching the ground
         if (collision.gameObject.CompareTag("Ground"))
         {
             jumpsRemaining = maxJumps;
