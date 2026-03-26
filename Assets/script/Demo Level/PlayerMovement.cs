@@ -26,7 +26,7 @@ public class PlayerMove : MonoBehaviour
         float horizontalInput = Input.GetAxis("Horizontal");
         body.linearVelocity = new Vector2(horizontalInput * speed, body.linearVelocity.y);
 
-        if (Input.GetKeyDown(KeyCode.Space) && jumpsRemaining > 0)
+        if (Input.GetKeyDown(KeyCode.W) && jumpsRemaining > 0)
         {
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
             jumpsRemaining--;
