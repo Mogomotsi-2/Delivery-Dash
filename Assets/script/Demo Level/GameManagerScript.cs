@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class GameManagerScript : MonoBehaviour
 {
+   
+
     public GameObject gameUI;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,5 +43,33 @@ public class GameManagerScript : MonoBehaviour
        
         SceneManager.LoadScene("Demo Level");
         
+    }
+
+    // For The Level Complete UI
+    [Header("UI Reference")]
+    public GameObject completeLevelUI;
+
+    void Awake()
+    {
+      
+        if (completeLevelUI != null)
+        {
+            completeLevelUI.SetActive(false);
+        }
+
+        Time.timeScale = 1f;
+    }
+
+    
+    public void completeLevel()
+    {
+        if (completeLevelUI != null)
+        {
+            completeLevelUI.SetActive(true);
+
+            Time.timeScale = 0f;
+
+           
+        }
     }
 }
