@@ -30,7 +30,6 @@ public class GameManager : MonoBehaviour
     {
         if (collision.gameObject.CompareTag(playerTag))
         {
-            Debug.Log("Player hit the Taxi!");
             TriggerGameOver();
         }
     }

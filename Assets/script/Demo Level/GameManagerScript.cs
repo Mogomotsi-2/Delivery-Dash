@@ -34,6 +34,7 @@ public class GameManagerScript : MonoBehaviour
 
     public void quit()
     {
+        Debug.Log("Game Quit");
         Application.Quit();
     }
 
