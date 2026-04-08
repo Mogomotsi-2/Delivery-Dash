@@ -14,6 +14,8 @@ public class PlayerMove : MonoBehaviour
 
     private Rigidbody2D body;
 
+    public CoinManager cm;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
@@ -21,6 +23,7 @@ public class PlayerMove : MonoBehaviour
         body.freezeRotation = true;
         jumpsRemaining = maxJumps;
     }
+
 
     private void Update()
     {
@@ -44,11 +47,21 @@ public class PlayerMove : MonoBehaviour
         }
     }
 
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
             jumpsRemaining = maxJumps;
+        }
+    }
+
+     void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Coin"))
+            {
+            Destroy(other.gameObject);
+            cm.coinCount++;
         }
     }
 }

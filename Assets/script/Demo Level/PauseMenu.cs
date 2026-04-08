@@ -40,6 +40,11 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+    public void PTACBD()
+    {
+        SceneManager.LoadScene("PTA CBD");
+    }
+
     public void QuitGame()
     {
         Debug.Log("Game Quit");
