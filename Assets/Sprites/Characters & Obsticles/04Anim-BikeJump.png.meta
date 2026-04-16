@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: 04ff98959be09784e8e941e44b02e5c7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6541810522178201726
+    second: 04Anim-BikeJump_0
+  - first:
+      213: -599317885700787334
+    second: 04Anim-BikeJump_1
+  - first:
+      213: 1715729306158466196
+    second: 04Anim-BikeJump_2
+  - first:
+      213: 7931927256435934614
+    second: 04Anim-BikeJump_3
+  - first:
+      213: 8247267329606349825
+    second: 04Anim-BikeJump_4
+  - first:
+      213: 1635027731315136144
+    second: 04Anim-BikeJump_5
+  - first:
+      213: 7056869501203661576
+    second: 04Anim-BikeJump_6
+  - first:
+      213: 6322630214737609652
+    second: 04Anim-BikeJump_7
+  - first:
+      213: -358518051696806824
+    second: 04Anim-BikeJump_8
+  - first:
+      213: -6726336528781394939
+    second: 04Anim-BikeJump_9
+  - first:
+      213: 8163871559761796666
+    second: 04Anim-BikeJump_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1631
+        width: 730
+        height: 658
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78285a820e29ca50800000000000000
+      internalID: 6541810522178201726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_1
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 1631
+        width: 730
+        height: 650
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a73344bee8bcea7f0800000000000000
+      internalID: -599317885700787334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_2
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 1639
+        width: 730
+        height: 674
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4948d40b6be7fc710800000000000000
+      internalID: 1715729306158466196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_3
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 1775
+        width: 722
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6954a1880ddd31e60800000000000000
+      internalID: 7931927256435934614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_4
+      rect:
+        serializedVersion: 2
+        x: 2575
+        y: 1631
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104fedcb0fd247270800000000000000
+      internalID: 8247267329606349825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_5
+      rect:
+        serializedVersion: 2
+        x: 2991
+        y: 1631
+        width: 178
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09693f21f09c0b610800000000000000
+      internalID: 1635027731315136144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_6
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 911
+        width: 746
+        height: 674
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80348852c690fe160800000000000000
+      internalID: 7056869501203661576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_7
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 911
+        width: 746
+        height: 674
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3469b7eae7eb750800000000000000
+      internalID: 6322630214737609652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_8
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 927
+        width: 730
+        height: 634
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854fb034bb9460bf0800000000000000
+      internalID: -358518051696806824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_9
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 831
+        width: 730
+        height: 650
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c3042909047a2a0800000000000000
+      internalID: -6726336528781394939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04Anim-BikeJump_10
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 31
+        width: 730
+        height: 658
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e1487fde5eb4170800000000000000
+      internalID: 8163871559761796666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      04Anim-BikeJump_0: 6541810522178201726
+      04Anim-BikeJump_1: -599317885700787334
+      04Anim-BikeJump_10: 8163871559761796666
+      04Anim-BikeJump_2: 1715729306158466196
+      04Anim-BikeJump_3: 7931927256435934614
+      04Anim-BikeJump_4: 8247267329606349825
+      04Anim-BikeJump_5: 1635027731315136144
+      04Anim-BikeJump_6: 7056869501203661576
+      04Anim-BikeJump_7: 6322630214737609652
+      04Anim-BikeJump_8: -358518051696806824
+      04Anim-BikeJump_9: -6726336528781394939
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

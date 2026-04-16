@@ -16,6 +16,8 @@ public class PlayerMove : MonoBehaviour
 
     public CoinManager cm;
 
+    private PhysicsMaterial2D airMaterial;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
@@ -45,6 +47,7 @@ public class PlayerMove : MonoBehaviour
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
             jumpsRemaining--;
         }
+        body.sharedMaterial = airMaterial;
     }
 
 
@@ -54,6 +57,7 @@ public class PlayerMove : MonoBehaviour
         {
             jumpsRemaining = maxJumps;
         }
+        body.sharedMaterial = null;
     }
 
      void OnTriggerEnter2D(Collider2D other)

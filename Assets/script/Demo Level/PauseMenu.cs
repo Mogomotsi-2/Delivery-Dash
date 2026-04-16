@@ -45,6 +45,21 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene("PTA CBD");
     }
 
+    public void JHBCBD()
+    {
+        SceneManager.LoadScene("JHB CBD");
+    }
+
+    public void DBNCBD()
+    {
+        SceneManager.LoadScene("DBN CBD");
+    }
+
+    public void CPTCBD()
+    {
+        SceneManager.LoadScene("CPT CBD");
+    }
+
     public void QuitGame()
     {
         Debug.Log("Game Quit");

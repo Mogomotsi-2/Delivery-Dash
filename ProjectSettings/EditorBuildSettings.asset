@@ -9,11 +9,23 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: dd6abd7c4a0ed8b4a876b3dc8ee4f96b
   - enabled: 1
+    path: Assets/Scenes/Instructions.unity
+    guid: 2f1f65db115425b439fcaed41f115c53
+  - enabled: 1
     path: Assets/Scenes/Demo Level.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/PTA CBD.unity
     guid: a29e251ff6fe92c4bb5e5e79fc5975eb
+  - enabled: 1
+    path: Assets/Scenes/JHB CBD.unity
+    guid: 56e366bf93b288a4aa4ff3d50f2a68c0
+  - enabled: 1
+    path: Assets/Scenes/DBN CBD.unity
+    guid: 4e2beb666be018c48ac8d4af4d5932bd
+  - enabled: 1
+    path: Assets/Scenes/CPT CBD.unity
+    guid: f854340353c771d4e98f4074da042598
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3590b91b4603b465dbb4216d601bff33, type: 3}
   m_UseUCBPForAssetBundles: 0

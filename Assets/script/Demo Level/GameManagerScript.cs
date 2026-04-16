@@ -42,8 +42,13 @@ public class GameManagerScript : MonoBehaviour
     public void playGame()
     {
        
-        SceneManager.LoadScene("Demo Level");
+        SceneManager.LoadScene("Instructions");
         
+    }
+
+    public void DemoPlay()
+    {
+        SceneManager.LoadScene("Demo Level");
     }
 
     // For The Level Complete UI
