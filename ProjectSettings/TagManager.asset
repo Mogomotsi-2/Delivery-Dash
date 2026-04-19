@@ -9,6 +9,7 @@ TagManager:
   - Taxi
   - Coin
   - Phara
+  - Audio
   layers:
   - Default
   - TransparentFX

@@ -181,4 +181,5 @@ MonoBehaviour:
   GameoverPanel: {fileID: 0}
   panelTag: GameOverPanel
   playerTag: Player
+  collisionSound: {fileID: 8300000, guid: 1db4c7f8fd0e4e2468333e743cf353be, type: 3}
   gameManager: {fileID: 0}

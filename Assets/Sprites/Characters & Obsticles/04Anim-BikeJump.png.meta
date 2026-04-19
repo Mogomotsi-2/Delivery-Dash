@@ -146,12 +146,12 @@ TextureImporter:
       name: 04Anim-BikeJump_0
       rect:
         serializedVersion: 2
-        x: 31
-        y: 1631
-        width: 730
-        height: 658
+        x: 30
+        y: 1630
+        width: 741
+        height: 660
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,12 +168,12 @@ TextureImporter:
       name: 04Anim-BikeJump_1
       rect:
         serializedVersion: 2
-        x: 831
-        y: 1631
-        width: 730
-        height: 650
+        x: 830
+        y: 1630
+        width: 740
+        height: 652
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: 04Anim-BikeJump_2
       rect:
         serializedVersion: 2
-        x: 1631
-        y: 1639
-        width: 730
-        height: 674
+        x: 1630
+        y: 1638
+        width: 732
+        height: 675
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: 04Anim-BikeJump_3
       rect:
         serializedVersion: 2
-        x: 2431
-        y: 1775
-        width: 722
-        height: 602
+        x: 2430
+        y: 1616
+        width: 745
+        height: 761
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,59 +231,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 04Anim-BikeJump_4
-      rect:
-        serializedVersion: 2
-        x: 2575
-        y: 1631
-        width: 170
-        height: 170
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 104fedcb0fd247270800000000000000
-      internalID: 8247267329606349825
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 04Anim-BikeJump_5
-      rect:
-        serializedVersion: 2
-        x: 2991
-        y: 1631
-        width: 178
-        height: 170
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 09693f21f09c0b610800000000000000
-      internalID: 1635027731315136144
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: 04Anim-BikeJump_6
       rect:
         serializedVersion: 2
-        x: 31
-        y: 911
-        width: 746
-        height: 674
+        x: 30
+        y: 910
+        width: 747
+        height: 675
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -300,12 +256,12 @@ TextureImporter:
       name: 04Anim-BikeJump_7
       rect:
         serializedVersion: 2
-        x: 831
-        y: 911
-        width: 746
-        height: 674
+        x: 830
+        y: 910
+        width: 747
+        height: 675
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -322,13 +278,13 @@ TextureImporter:
       name: 04Anim-BikeJump_8
       rect:
         serializedVersion: 2
-        x: 1631
-        y: 927
-        width: 730
-        height: 634
+        x: 1630
+        y: 918
+        width: 751
+        height: 644
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 3, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -344,12 +300,12 @@ TextureImporter:
       name: 04Anim-BikeJump_9
       rect:
         serializedVersion: 2
-        x: 2431
-        y: 831
-        width: 730
-        height: 650
+        x: 2430
+        y: 824
+        width: 747
+        height: 658
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -366,12 +322,12 @@ TextureImporter:
       name: 04Anim-BikeJump_10
       rect:
         serializedVersion: 2
-        x: 31
-        y: 31
-        width: 730
-        height: 658
+        x: 30
+        y: 30
+        width: 732
+        height: 660
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -388,7 +344,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b719347d60337c642b9e15e15b712be0
     internalID: 0
     vertices: []
     indices: 
@@ -396,7 +352,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":9.0,"y":3.0},"gridSpriteSize":{"x":355.0,"y":800.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       04Anim-BikeJump_0: 6541810522178201726
       04Anim-BikeJump_1: -599317885700787334

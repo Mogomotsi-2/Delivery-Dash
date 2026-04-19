@@ -10,22 +10,32 @@ public class GameManager : MonoBehaviour
     [Header("Collision Settings")]
     public string playerTag = "Player";
 
+    [Header("Audio Settings")]
+    private AudioManager audioManager;
+    [SerializeField] private AudioClip collisionSound; 
+
     private bool isCollided;
 
     public GameManagerScript gameManager;
+
     void Awake()
     {
         
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null)
+        {
+            audioManager = audioObj.GetComponent<AudioManager>();
+        }
+
         if (GameoverPanel == null)
             GameoverPanel = GameObject.FindGameObjectWithTag(panelTag);
 
         if (GameoverPanel != null)
             GameoverPanel.SetActive(false);
 
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
     }
 
-  
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag(playerTag))
@@ -35,20 +45,24 @@ public class GameManager : MonoBehaviour
     }
 
     public void TriggerGameOver()
-
     {
-
         if (!isCollided && GameoverPanel != null)
+        {
+            isCollided = true;
 
-        {isCollided = true;
+           
+            if (audioManager != null && collisionSound != null)
+            {
+                audioManager.PlaySFX(collisionSound);
+            }
 
             GameoverPanel.SetActive(true);
 
+            
             Time.timeScale = 0f;
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-
         }
     }
 

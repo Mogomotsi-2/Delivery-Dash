@@ -7,15 +7,19 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float backwardSpeedMultiplier = 0.5f;
     [SerializeField] private float jumpForce = 12f;
     [SerializeField] private float gravityScale = 4f;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Animator animator;
 
     [Header("Jump Settings")]
-    [SerializeField] private int maxJumps = 2;
+    [SerializeField] private int maxJumps = 1;
     private int jumpsRemaining;
 
+    [Header("Boost Settings")]
+    [SerializeField] private float boostMultiplier = 1.5f;
+    [SerializeField] private KeyCode boostKey = KeyCode.LeftShift;
+
     private Rigidbody2D body;
-
     public CoinManager cm;
-
     private PhysicsMaterial2D airMaterial;
 
     private void Awake()
@@ -29,15 +33,40 @@ public class PlayerMove : MonoBehaviour
 
     private void Update()
     {
-        float horizontalInput = Input.GetAxis("Horizontal");
 
-        // Determines the current move speed
+        float horizontalInput = Input.GetAxis("Horizontal");
         float moveSpeed = speed;
 
         
-        if (horizontalInput < 0)
+        if (horizontalInput > 0 && Input.GetKey(boostKey))
         {
+            // State: Boosting Forward
+            moveSpeed *= boostMultiplier;
+            animator.SetBool("isBoosting", true);
+            animator.SetBool("isReversing", false);
+        }
+        else if (horizontalInput < 0)
+        {
+            
             moveSpeed *= backwardSpeedMultiplier;
+            animator.SetBool("isReversing", true);
+            animator.SetBool("isBoosting", false);
+        }
+        else
+        {
+            
+            animator.SetBool("isBoosting", false);
+            animator.SetBool("isReversing", false);
+        }
+
+        if (horizontalInput != 0)
+        {
+            animator.SetBool("isMoving", true);
+
+        }
+        else
+        {
+            animator.SetBool("isMoving", false);
         }
 
         body.linearVelocity = new Vector2(horizontalInput * moveSpeed, body.linearVelocity.y);
@@ -46,9 +75,14 @@ public class PlayerMove : MonoBehaviour
         {
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
             jumpsRemaining--;
+
+            animator.SetBool("isJumping", true);
         }
         body.sharedMaterial = airMaterial;
+        
+
     }
+
 
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -56,6 +90,8 @@ public class PlayerMove : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             jumpsRemaining = maxJumps;
+
+            animator.SetBool("isJumping", false);
         }
         body.sharedMaterial = null;
     }

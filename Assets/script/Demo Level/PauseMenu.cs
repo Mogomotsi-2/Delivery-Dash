@@ -50,6 +50,21 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene("JHB CBD");
     }
 
+    public void WARN1()
+    {
+        SceneManager.LoadScene("Warning Level 1");
+    }
+
+    public void WARN3()
+    {
+        SceneManager.LoadScene("Warning Level 3");
+    }
+
+    public void WARN4()
+    {
+        SceneManager.LoadScene("Warning Level 4");
+    }
+
     public void DBNCBD()
     {
         SceneManager.LoadScene("DBN CBD");
@@ -59,6 +74,7 @@ public class PauseMenu : MonoBehaviour
     {
         SceneManager.LoadScene("CPT CBD");
     }
+
 
     public void QuitGame()
     {

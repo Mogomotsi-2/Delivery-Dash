@@ -10,55 +10,73 @@ public class TaxiMovement : MonoBehaviour
     public float minDriveTime = 2f;
     public float maxDriveTime = 5f;
 
+    [Header("Horn Settings")]
+    [SerializeField] private AudioClip hornSound;
+    [SerializeField] private float honkDistance = 10f; 
+    [SerializeField] private float honkCooldown = 3f;  
+    private float nextHonkTime;
+    private Transform playerTransform;
+    private AudioManager audioManager;
+
     private Rigidbody2D rb;
     private bool isStopping = false;
     private float timer;
 
-    void Start()
+    void Awake()
+    {
+        
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null) audioManager = audioObj.GetComponent<AudioManager>();
 
+        
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) playerTransform = player.transform;
+    }
+
+    void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.freezeRotation = true;
-        // Set the initial random time until the first stop
         timer = Random.Range(minDriveTime, maxDriveTime);
     }
 
-
     void Update()
-
     {
         timer -= Time.deltaTime;
 
         if (timer <= 0)
         {
-            // Toggle between stopping and driving
             isStopping = !isStopping;
+            timer = isStopping ? stopDuration : Random.Range(minDriveTime, maxDriveTime);
+        }
 
-            if (isStopping)
+       
+        if (playerTransform != null && Time.time >= nextHonkTime)
+        {
+            float distance = Vector2.Distance(transform.position, playerTransform.position);
+
+            if (distance <= honkDistance)
             {
-                // Set timer for how long to stay stopped
-                timer = stopDuration;
+                PlayHorn();
+                nextHonkTime = Time.time + honkCooldown;
             }
-            else
-            {
-                // Set timer for how long to drive before next stop
-                timer = Random.Range(minDriveTime, maxDriveTime);
-            }
+        }
+    }
+
+    void PlayHorn()
+    {
+        if (audioManager != null && hornSound != null)
+        {
+            audioManager.PlaySFX(hornSound);
+            
         }
     }
 
     void FixedUpdate()
     {
         if (!isStopping)
-        {
-            // Move forward
             rb.linearVelocity = new Vector2(driveSpeed, rb.linearVelocity.y);
-        }
         else
-        {
-            // Stop movement
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-        }
     }
-
 }

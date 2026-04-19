@@ -182,6 +182,7 @@ MonoBehaviour:
   GameoverPanel: {fileID: 0}
   panelTag: GameOverPanel
   playerTag: Player
+  collisionSound: {fileID: 8300000, guid: 1db4c7f8fd0e4e2468333e743cf353be, type: 3}
   gameManager: {fileID: 0}
 --- !u!114 &7643807271490309491
 MonoBehaviour:
@@ -198,4 +199,7 @@ MonoBehaviour:
   driveSpeed: 15
   stopDuration: 2
   minDriveTime: 2
-  maxDriveTime: 5
+  maxDriveTime: 10
+  hornSound: {fileID: 8300000, guid: bb409dcc77ef7654b9b3467243f63a5c, type: 3}
+  honkDistance: 10
+  honkCooldown: 5

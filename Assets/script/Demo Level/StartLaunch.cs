@@ -12,6 +12,19 @@ public class StartLaunch : MonoBehaviour
     [Header("Player Settings")]
     [SerializeField] private string playerTag = "Player";
 
+    private AudioManager audioManager;
+    [SerializeField] private AudioClip launchSound; 
+
+    void Awake()
+    {
+        
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null)
+        {
+            audioManager = audioObj.GetComponent<AudioManager>();
+        }
+    }
+
     void Start()
     {
         StartCoroutine(LaunchPlayerAtStart());
@@ -30,22 +43,23 @@ public class StartLaunch : MonoBehaviour
 
             if (rb != null)
             {
-                // 1. Tell the player script to stop overriding velocity
                 if (moveScript != null)
                 {
-                    // If you haven't added the 'isLaunched' logic to PlayerMove, 
-                    // we can temporarily disable the script component itself.
                     moveScript.enabled = false;
                 }
 
-                // 2. Reset velocity and apply force
+                
+                if (audioManager != null && launchSound != null)
+                {
+                    audioManager.PlaySFX(launchSound);
+                }
+
                 rb.linearVelocity = Vector2.zero;
                 Vector2 launchDirection = new Vector2(launchForceForward, launchForceUp);
                 rb.AddForce(launchDirection, ForceMode2D.Impulse);
 
-                Debug.Log("Player Launched on X: " + launchForceForward + " and Y: " + launchForceUp);
+                
 
-                // 3. Wait a moment, then give control back to the player
                 yield return new WaitForSeconds(lockControlDuration);
 
                 if (moveScript != null)
