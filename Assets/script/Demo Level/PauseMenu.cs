@@ -75,6 +75,11 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene("CPT CBD");
     }
 
+    public void THANKYOU()
+    {
+        SceneManager.LoadScene("Thanks for playing");
+    }
+
 
     public void QuitGame()
     {

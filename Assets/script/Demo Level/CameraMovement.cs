@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraMovement : MonoBehaviour
 {
-    [SerializeField] private float speed;
+    
     [SerializeField] private Transform player;
     [SerializeField] private float lookAhead;
     [SerializeField] private float cameraSpeed;

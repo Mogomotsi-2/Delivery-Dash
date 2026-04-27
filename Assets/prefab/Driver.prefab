@@ -34,7 +34,8 @@ Transform:
   m_LocalPosition: {x: -10.15, y: -2.69, z: 0}
   m_LocalScale: {x: 0.23370704, y: 0.23370704, z: 0.23370704}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5488061843840080281}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7325826766803070260
@@ -182,7 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   speed: 20
-  backwardSpeedMultiplier: 0.3
+  backwardSpeedMultiplier: 0.2
   jumpForce: 16
   gravityScale: 3
   spriteRenderer: {fileID: 0}
@@ -226,3 +227,69 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &8579622631458715762
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4858693988725393039}
+    m_Modifications:
+    - target: {fileID: 968938951843295979, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -46.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 32.049957
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367200034492403502, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_Name
+      value: Taxi Cleaner
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+--- !u!4 &5488061843840080281 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+  m_PrefabInstance: {fileID: 8579622631458715762}
+  m_PrefabAsset: {fileID: 0}

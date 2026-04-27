@@ -15,7 +15,8 @@ GameObject:
   - component: {fileID: 2498195820439523901}
   - component: {fileID: 8953741860853627394}
   - component: {fileID: 7643807271490309491}
-  m_Layer: 0
+  - component: {fileID: 2871280380875196710}
+  m_Layer: 6
   m_Name: Taxi (3)
   m_TagString: Taxi
   m_Icon: {fileID: 0}
@@ -203,3 +204,25 @@ MonoBehaviour:
   hornSound: {fileID: 8300000, guid: bb409dcc77ef7654b9b3467243f63a5c, type: 3}
   honkDistance: 10
   honkCooldown: 5
+--- !u!95 &2871280380875196710
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7723049109675224545}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bce4b333446bf0246a63b59746a15673, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

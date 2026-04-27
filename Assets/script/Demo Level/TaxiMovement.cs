@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TaxiMovement : MonoBehaviour
@@ -13,7 +14,8 @@ public class TaxiMovement : MonoBehaviour
     [Header("Horn Settings")]
     [SerializeField] private AudioClip hornSound;
     [SerializeField] private float honkDistance = 10f; 
-    [SerializeField] private float honkCooldown = 3f;  
+    [SerializeField] private float honkCooldown = 3f;
+    [SerializeField] private Animator animator;
     private float nextHonkTime;
     private Transform playerTransform;
     private AudioManager audioManager;
@@ -78,5 +80,16 @@ public class TaxiMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(driveSpeed, rb.linearVelocity.y);
         else
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+
+        if (rb.linearVelocity.magnitude > 0.0f)
+        {
+            animator.SetBool("isMoving", true);
+        }
+        else
+        {
+            animator.SetBool("isMoving", false);
+        }
+
     }
+
 }

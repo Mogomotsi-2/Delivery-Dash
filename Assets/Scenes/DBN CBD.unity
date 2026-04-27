@@ -6352,9 +6352,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
   speed: 2
   player: {fileID: 276698416}
-  lookAhead: 1
+  lookAhead: 20
   cameraSpeed: 1
-  lookUp: 0
+  lookUp: 1.5
 --- !u!1 &829221261
 GameObject:
   m_ObjectHideFlags: 0

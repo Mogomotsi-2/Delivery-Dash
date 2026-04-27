@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 930368294730456822}
   - component: {fileID: 1290324774548443415}
   - component: {fileID: 99041745768215874}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Phara
-  m_TagString: Taxi
+  m_TagString: Phara
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
