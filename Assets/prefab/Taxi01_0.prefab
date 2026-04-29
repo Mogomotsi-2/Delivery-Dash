@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 33.13, y: -2.49, z: 0}
-  m_LocalScale: {x: 0.4472793, y: 0.4472793, z: 0.4472793}
+  m_LocalScale: {x: 0.5372465, y: 0.5372465, z: 0.5372465}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -130,7 +130,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.1969173, y: -0.026180744}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -140,7 +140,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 7.836589, y: 4.3143435}
+  m_Size: {x: 7.4427543, y: 3.8570452}
   m_EdgeRadius: 0
 --- !u!50 &6575035309108061160
 Rigidbody2D:
@@ -199,13 +199,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaxiMovement
   driveSpeed: -5
-  stopDuration: 2
+  stopDuration: 5
   minDriveTime: 10
   maxDriveTime: 30
   hornSound: {fileID: 8300000, guid: bb409dcc77ef7654b9b3467243f63a5c, type: 3}
   honkDistance: 20
-  honkCooldown: 5
-  animator: {fileID: 0}
+  honkCooldown: 10
+  animator: {fileID: 3759004937936133840}
 --- !u!95 &3759004937936133840
 Animator:
   serializedVersion: 7

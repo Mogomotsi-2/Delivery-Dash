@@ -860,13 +860,13 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8440412169219467477}
   - {fileID: 4913704868315924596}
   - {fileID: 8748892228549443738}
   - {fileID: 3489968402049336851}
   - {fileID: 1308688927591147200}
   - {fileID: 8481379030738594550}
   - {fileID: 4122316937109423292}
-  - {fileID: 8440412169219467477}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3325,7 +3325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2651677184207543695, guid: d281ce1223dcf03469f285cf0ac61b7f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -6.91
       objectReference: {fileID: 0}
     - target: {fileID: 2651677184207543695, guid: d281ce1223dcf03469f285cf0ac61b7f, type: 3}
       propertyPath: m_LocalRotation.w
