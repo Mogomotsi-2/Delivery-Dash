@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 338b87d272d509442871a4fc02d80106
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7642534900144193318
+    second: Anim_RunCycle_0
+  - first:
+      213: -2308575685757044405
+    second: Anim_RunCycle_1
+  - first:
+      213: -2880062769860131025
+    second: Anim_RunCycle_2
+  - first:
+      213: -7511269808989726841
+    second: Anim_RunCycle_3
+  - first:
+      213: -4528385987382621552
+    second: Anim_RunCycle_4
+  - first:
+      213: -4726014466858631739
+    second: Anim_RunCycle_5
+  - first:
+      213: -3252059217978032711
+    second: Anim_RunCycle_6
+  - first:
+      213: -8553720034759897686
+    second: Anim_RunCycle_7
+  - first:
+      213: -72191792329675459
+    second: Anim_RunCycle_8
+  - first:
+      213: -3968127213669979731
+    second: Anim_RunCycle_9
+  - first:
+      213: 216049180433660788
+    second: Anim_RunCycle_10
+  - first:
+      213: 3035920929772262189
+    second: Anim_RunCycle_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Anim_RunCycle_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 887
+        width: 610
+        height: 658
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0416d000340f590800000000000000
+      internalID: -7642534900144193318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_1
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 831
+        width: 578
+        height: 658
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49f85925aa46ffd0800000000000000
+      internalID: -2308575685757044405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_2
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 839
+        width: 426
+        height: 618
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27c8a78b26f708d0800000000000000
+      internalID: -2880062769860131025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_3
+      rect:
+        serializedVersion: 2
+        x: 2711
+        y: 839
+        width: 362
+        height: 650
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7871d07b7eb92c790800000000000000
+      internalID: -7511269808989726841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_4
+      rect:
+        serializedVersion: 2
+        x: 3335
+        y: 903
+        width: 522
+        height: 634
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ac338dfe0f721c0800000000000000
+      internalID: -4528385987382621552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_5
+      rect:
+        serializedVersion: 2
+        x: 4071
+        y: 927
+        width: 594
+        height: 626
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdb883c1e2d96eb0800000000000000
+      internalID: -4726014466858631739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_6
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 111
+        width: 602
+        height: 626
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd72e31f5d5ed2d0800000000000000
+      internalID: -3252059217978032711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_7
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 79
+        width: 498
+        height: 618
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aad8efba2f41b4980800000000000000
+      internalID: -8553720034759897686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_8
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 39
+        width: 426
+        height: 618
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3dad7682f58ffef0800000000000000
+      internalID: -72191792329675459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_9
+      rect:
+        serializedVersion: 2
+        x: 2727
+        y: 39
+        width: 346
+        height: 650
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9e3adb2516ee8c0800000000000000
+      internalID: -3968127213669979731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_10
+      rect:
+        serializedVersion: 2
+        x: 3383
+        y: 87
+        width: 482
+        height: 626
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b33cdb59f8ff200800000000000000
+      internalID: 216049180433660788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_RunCycle_11
+      rect:
+        serializedVersion: 2
+        x: 4087
+        y: 135
+        width: 562
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23df392002c12a20800000000000000
+      internalID: 3035920929772262189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Anim_RunCycle_0: -7642534900144193318
+      Anim_RunCycle_1: -2308575685757044405
+      Anim_RunCycle_10: 216049180433660788
+      Anim_RunCycle_11: 3035920929772262189
+      Anim_RunCycle_2: -2880062769860131025
+      Anim_RunCycle_3: -7511269808989726841
+      Anim_RunCycle_4: -4528385987382621552
+      Anim_RunCycle_5: -4726014466858631739
+      Anim_RunCycle_6: -3252059217978032711
+      Anim_RunCycle_7: -8553720034759897686
+      Anim_RunCycle_8: -72191792329675459
+      Anim_RunCycle_9: -3968127213669979731
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

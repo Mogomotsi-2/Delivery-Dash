@@ -24,4 +24,6 @@ public class CameraMovement : MonoBehaviour
         currentPosX = moveCamera.position.x;
     }
 
+
+
 }
