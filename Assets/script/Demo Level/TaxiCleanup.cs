@@ -1,13 +1,19 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D))]
 public class TaxiCleanup : MonoBehaviour
 {
-    [SerializeField] private string taxiTag = "Taxi";
+    [Header("Cleanup Settings")]
+    [SerializeField] private string targetTag = "Taxi";
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!other.CompareTag(taxiTag)) return;
-
-        Destroy(other.gameObject);
+        // Only destroy the object if its tag matches "Taxi"
+        if (collision.CompareTag(targetTag))
+        {
+            Destroy(collision.gameObject);
+        }
     }
 }
