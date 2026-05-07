@@ -7,12 +7,14 @@ public class TaxiCleanup : MonoBehaviour
 {
     [Header("Cleanup Settings")]
     [SerializeField] private string targetTag = "Taxi";
+    [SerializeField] private string targetTag2 = "Phara";
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Only destroy the object if its tag matches "Taxi"
-        if (collision.CompareTag(targetTag))
+        // Check if the colliding object is either a Taxi OR a Phara
+        if (collision.CompareTag(targetTag) || collision.CompareTag(targetTag2))
         {
+          
             Destroy(collision.gameObject);
         }
     }
