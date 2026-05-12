@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 1419075680098343848}
   - component: {fileID: 968938951843295979}
   - component: {fileID: 5622883742445083018}
-  - component: {fileID: 7947014415468117833}
   m_Layer: 0
   m_Name: Taxi Cleaner
   m_TagString: Finish
@@ -138,16 +137,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.99999994, y: 0.99999994}
   m_EdgeRadius: 0
---- !u!114 &7947014415468117833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8367200034492403502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a9c908db46f2847acb49f79b9929aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  targetTag: Taxi

@@ -18,7 +18,7 @@ public class PlayerCollision : MonoBehaviour
             }
 
             
-            GameManager gameManager = collisionInfo.gameObject.GetComponent<GameManager>();
+            TaxiColision gameManager = collisionInfo.gameObject.GetComponent<TaxiColision>();
 
             if (gameManager != null)
             {
@@ -27,7 +27,7 @@ public class PlayerCollision : MonoBehaviour
             else
             {
                 
-                Object.FindFirstObjectByType<GameManager>().TriggerGameOver();
+                Object.FindFirstObjectByType<TaxiColision>().TriggerGameOver();
             }
         }
     }
