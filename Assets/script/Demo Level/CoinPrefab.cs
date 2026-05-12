@@ -12,7 +12,7 @@ public class Coin : MonoBehaviour
             hasBeenCollected = true;
 
            
-            CoinManager manager = FindObjectOfType<CoinManager>();
+            CoinManager manager = FindFirstObjectByType<CoinManager>();
             if (manager != null)
             {
                 manager.AddCoin();
