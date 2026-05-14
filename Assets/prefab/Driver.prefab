@@ -31,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 7121928598264702911}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.15, y: -2.69, z: 0}
+  m_LocalPosition: {x: -10.15, y: -2.69, z: -0.01}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -250,11 +250,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -8
+      value: 2.6
       objectReference: {fileID: 0}
     - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1.3
       objectReference: {fileID: 0}
     - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -375,6 +375,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5622883742445083018, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1983
+      objectReference: {fileID: 0}
+    - target: {fileID: 5622883742445083018, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 8367200034492403502, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
       propertyPath: m_Name
       value: Taxi Cleaner
@@ -382,8 +390,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8367200034492403502, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6451341033245416659}
   m_SourcePrefab: {fileID: 100100000, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+--- !u!1 &220312761395181404 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8367200034492403502, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+  m_PrefabInstance: {fileID: 8579622631458715762}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6451341033245416659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220312761395181404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 355bd7695c888a746a32811635843c04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectsCleaner
 --- !u!4 &5488061843840080281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}

@@ -20,7 +20,7 @@ public class TaxiSpawner : MonoBehaviour
     private IEnumerator SpawnRoutine()
     {
         // Wait a small moment before first spawn so player can settle
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(5f);
 
         while (isSpawning)
         {
@@ -36,7 +36,7 @@ public class TaxiSpawner : MonoBehaviour
     {
         if (taxiPrefab == null) return;
 
-        // Calculate a slightly randomized spawn position
+        // Calculate a slightly randomized spawn position on the Y axis
         float randomY = Random.Range(minYOffset, maxYOffset);
         Vector3 spawnPos = new Vector3(transform.position.x, transform.position.y + randomY, transform.position.z);
 
