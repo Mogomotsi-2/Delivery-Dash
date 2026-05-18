@@ -3,69 +3,82 @@ using UnityEngine.SceneManagement;
 
 public class TaxiColision : MonoBehaviour
 {
-    [Header("UI Settings")]
-    public GameObject GameoverPanel;
-    public string panelTag = "GameOverPanel";
-
     [Header("Collision Settings")]
     public string playerTag = "Player";
 
     [Header("Audio Settings")]
     private AudioManager audioManager;
-    [SerializeField] private AudioClip collisionSound; 
+    [SerializeField] private AudioClip collisionSound;
 
     private bool isCollided;
 
-    public GameManagerScript gameManager;
-
     void Awake()
     {
-        
+        // Find the Audio Manager in the scene
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
         if (audioObj != null)
         {
             audioManager = audioObj.GetComponent<AudioManager>();
         }
-
-        if (GameoverPanel == null)
-            GameoverPanel = GameObject.FindGameObjectWithTag(panelTag);
-
-        if (GameoverPanel != null)
-            GameoverPanel.SetActive(false);
-
-        Time.timeScale = 1f;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag(playerTag))
         {
-            TriggerGameOver();
+            // Check if the player has an active shield
+            PlayerShield shield = collision.gameObject.GetComponent<PlayerShield>();
+
+            if (shield != null && shield.isShieldActive)
+            {
+                // Shield is up! Bounce/destroy the taxi instead of crashing
+                HandleShieldBounce();
+            }
+            else
+            {
+                // No shield active, proceed to Game Over
+                TriggerGameOver();
+            }
         }
+    }
+
+    private void HandleShieldBounce()
+    {
+        
+
+        
+        Destroy(gameObject);
     }
 
     public void TriggerGameOver()
     {
-        if (!isCollided && GameoverPanel != null)
+        if (!isCollided)
         {
             isCollided = true;
 
-           
+            // Play the crash sound effect
             if (audioManager != null && collisionSound != null)
             {
                 audioManager.PlaySFX(collisionSound);
             }
 
-            GameoverPanel.SetActive(true);
-
             
-            Time.timeScale = 0f;
+            if (GameManagerScript.instance != null)
+            {
+                GameManagerScript.instance.gameOver();
+            }
+            else
+            {
+                Debug.LogWarning("TaxiColision: No GameManagerScript instance found in scene!");
+            }
 
+            // Configure cursor settings for the UI menu interaction
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
     }
 
+    //  Clean up scene navigation (Handled by GameManagerScript now, but kept for safety) 
     public void RestartGame()
     {
         Time.timeScale = 1f;

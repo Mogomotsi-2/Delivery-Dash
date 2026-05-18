@@ -4,9 +4,9 @@ using System.Collections;
 public class TaxiSpawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
-    [SerializeField] private GameObject taxiPrefab;    // Drag your taxi prefab here
-    [SerializeField] private float spawnInterval = 3f;  // Seconds between spawns
-    [SerializeField] private bool isSpawning = true;    // Toggle on/off
+    [SerializeField] private GameObject taxiPrefab;    
+    [SerializeField] private float spawnInterval = 3f;  
+    [SerializeField] private bool isSpawning = true;    
 
     [Header("Position Variety")]
     [SerializeField] private float minYOffset = -0.5f;  // Randomize height slightly

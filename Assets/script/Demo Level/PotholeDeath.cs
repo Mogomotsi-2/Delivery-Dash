@@ -20,14 +20,14 @@ public class PotholeDeath : MonoBehaviour
 
     void Awake()
     {
-        // 1. Setup Audio
+        
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
         if (audioObj != null)
         {
             audioManager = audioObj.GetComponent<AudioManager>();
         }
 
-        // 2. Setup Panel
+        
         if (GameoverPanel == null)
             GameoverPanel = GameObject.FindGameObjectWithTag(panelTag);
 
@@ -37,7 +37,7 @@ public class PotholeDeath : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    // --- TRIGGER DETECTION (For your Cube Killbox) ---
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(playerTag))
@@ -56,9 +56,7 @@ public class PotholeDeath : MonoBehaviour
 
     private void HandleDeath(GameObject player)
     {
-        if (isCollided) return; // Prevent double trigger
-
-        Debug.Log("Player hit a pothole!");
+        if (isCollided) return; 
 
         // 1. Stop Camera immediately
         StopCameraFollow();

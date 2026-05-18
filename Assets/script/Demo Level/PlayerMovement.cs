@@ -14,10 +14,6 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private int maxJumps = 1;
     private int jumpsRemaining;
 
-    [Header("Boost Settings")]
-    [SerializeField] private float boostMultiplier = 1.5f;
-    [SerializeField] private KeyCode boostKey = KeyCode.LeftShift;
-
     private Rigidbody2D body;
     public CoinManager cm;
     private PhysicsMaterial2D airMaterial;
@@ -38,36 +34,7 @@ public class PlayerMove : MonoBehaviour
         float moveSpeed = speed;
 
         
-        if (horizontalInput > 0 && Input.GetKey(boostKey))
-        {
-            // State: Boosting Forward
-            moveSpeed *= boostMultiplier;
-            animator.SetBool("isBoosting", true);
-            animator.SetBool("isReversing", false);
-        }
-        else if (horizontalInput < 0)
-        {
-            
-            moveSpeed *= backwardSpeedMultiplier;
-            animator.SetBool("isReversing", true);
-            animator.SetBool("isBoosting", false);
-        }
-        else
-        {
-            
-            animator.SetBool("isBoosting", false);
-            animator.SetBool("isReversing", false);
-        }
-
-        if (horizontalInput != 0)
-        {
-            animator.SetBool("isMoving", true);
-
-        }
-        else
-        {
-            animator.SetBool("isMoving", false);
-        }
+       
 
         body.linearVelocity = new Vector2(horizontalInput * moveSpeed, body.linearVelocity.y);
 

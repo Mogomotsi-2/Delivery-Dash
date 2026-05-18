@@ -1,4 +1,4 @@
-using System.Collections; // Required for Coroutines
+using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -19,16 +19,16 @@ public class AudioManager : MonoBehaviour
     public AudioClip lightsOut;
 
     [Header("----- Fade Settings -----")]
-    [SerializeField] private float fadeInDuration = 2.0f; // Time in seconds to reach max volume
+    [SerializeField] private float fadeInDuration = 2.0f; 
     [Range(0f, 1f)]
-    [SerializeField] private float targetVolume = 1.0f;    // The volume you want the music to end up at
+    [SerializeField] private float targetVolume = 1.0f;    
 
     private void Start()
     {
         if (background != null && audioSource != null)
         {
             audioSource.clip = background;
-            // Start the fade-in coroutine
+           
             StartCoroutine(FadeInBackgroundMusic());
         }
     }
@@ -41,27 +41,27 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // --- THE FADE-IN COROUTINE ---
+   
     private IEnumerator FadeInBackgroundMusic()
     {
-        // 1. Initialize the volume at 0 and start playing
+        
         audioSource.volume = 0f;
         audioSource.Play();
 
         float currentTime = 0f;
 
-        // 2. Gradually increase the volume over the duration
+        
         while (currentTime < fadeInDuration)
         {
             currentTime += Time.deltaTime;
 
-            // Mathematically interpolate the volume from 0 to targetVolume based on elapsed time
+            
             audioSource.volume = Mathf.Lerp(0f, targetVolume, currentTime / fadeInDuration);
 
-            yield return null; // Wait until the next frame before continuing the loop
+            yield return null; 
         }
 
-        // 3. Ensure we snap precisely to our target volume at the end
+        
         audioSource.volume = targetVolume;
     }
 }
