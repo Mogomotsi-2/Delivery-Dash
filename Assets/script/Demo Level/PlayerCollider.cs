@@ -2,32 +2,41 @@ using UnityEngine;
 
 public class PlayerCollision : MonoBehaviour
 {
-   
     public PlayerMove movement;
 
-  
     void OnCollisionEnter2D(Collision2D collisionInfo)
     {
-        
         if (collisionInfo.collider.CompareTag("Taxi"))
         {
-           
+            // Check if the player has an active shield right now
+            PlayerShield shield = GetComponent<PlayerShield>();
+            if (shield != null && shield.isShieldActive)
+            {
+                
+               
+                return;
+            }
+
+            
             if (movement != null)
             {
                 movement.enabled = false;
             }
 
-            
-            TaxiColision gameManager = collisionInfo.gameObject.GetComponent<TaxiColision>();
+            // Find the collision handler to trigger game over
+            TaxiColision taxiScript = collisionInfo.gameObject.GetComponent<TaxiColision>();
 
-            if (gameManager != null)
+            if (taxiScript != null)
             {
-                gameManager.TriggerGameOver();
+                taxiScript.TriggerGameOver();
             }
             else
             {
-                
-                Object.FindFirstObjectByType<TaxiColision>().TriggerGameOver();
+                TaxiColision backupScript = Object.FindFirstObjectByType<TaxiColision>();
+                if (backupScript != null)
+                {
+                    backupScript.TriggerGameOver();
+                }
             }
         }
     }

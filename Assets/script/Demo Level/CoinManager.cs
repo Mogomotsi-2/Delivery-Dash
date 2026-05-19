@@ -4,12 +4,12 @@ using UnityEngine.UI;
 public class CoinManager : MonoBehaviour
 {
     [Header("Current Run")]
-    public int coinCount; // Coins collected in the current level
+    public int coinCount; 
     public Text coinText;
 
     [Header("Permanent Storage")]
     public int totalSavedCoins; // Total coins in the bank
-    public Text totalSavedText; // Optional: UI to show your total savings
+    public Text totalSavedText; 
 
     AudioManager audioManager;
 
@@ -44,7 +44,7 @@ public class CoinManager : MonoBehaviour
         }
     }
 
-    // --- SAVING LOGIC ---
+    // SAVING LOGIC 
 
     // Call this when the level ends or the player wins
     public void SaveCoinsToBank()
