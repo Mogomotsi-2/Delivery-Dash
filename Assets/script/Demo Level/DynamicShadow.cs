@@ -3,7 +3,7 @@ using UnityEngine;
 public class DynamicShadow : MonoBehaviour
 {
     [Header("Tracking")]
-    [SerializeField] private Transform target;         
+    [SerializeField] private Transform target;         // The object to cast a shadow (Driver, Coin, etc.)
     [SerializeField] private LayerMask groundLayer;
 
     [Header("Shadow Constraints")]
@@ -17,7 +17,7 @@ public class DynamicShadow : MonoBehaviour
     {
         shadowRenderer = GetComponent<SpriteRenderer>();
 
-        
+        // If you forget to drag the target in, try to assume the parent is the target
         if (target == null && transform.parent != null)
         {
             target = transform.parent;

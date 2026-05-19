@@ -3,60 +3,24 @@ using UnityEngine.SceneManagement;
 
 public class GameManagerScript : MonoBehaviour
 {
-    
-    public static GameManagerScript instance;
+   
 
-    [Header("UI Reference")]
     public GameObject gameUI;
-    public GameObject completeLevelUI;
-
-    void Awake()
-    {
-       
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else
-        {
-            Destroy(gameObject); // Deletes accidental duplicates
-            return;
-        }
-
-        // Clean up UI states at start
-        if (completeLevelUI != null)
-        {
-            completeLevelUI.SetActive(false);
-        }
-        if (gameUI != null)
-        {
-            gameUI.SetActive(false);
-        }
-
-        Time.timeScale = 1f;
-    }
-
-    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+       
     }
 
-   
+    // Update is called once per frame
     void Update()
     {
-
+       
     }
-
     public void gameOver()
     {
-        if (gameUI != null)
-        {
-            gameUI.SetActive(true);
-            Time.timeScale = 0f; 
-        }
+        gameUI.SetActive(true);
     }
-
     // For The Game Over UI
     public void restart()
     {
@@ -77,7 +41,9 @@ public class GameManagerScript : MonoBehaviour
     // For The Main Menu UI
     public void playGame()
     {
+       
         SceneManager.LoadScene("Instructions");
+        
     }
 
     public void DemoPlay()
@@ -85,12 +51,31 @@ public class GameManagerScript : MonoBehaviour
         SceneManager.LoadScene("Demo Level");
     }
 
+    // For The Level Complete UI
+    [Header("UI Reference")]
+    public GameObject completeLevelUI;
+
+    void Awake()
+    {
+      
+        if (completeLevelUI != null)
+        {
+            completeLevelUI.SetActive(false);
+        }
+
+        Time.timeScale = 1f;
+    }
+
+    
     public void completeLevel()
     {
         if (completeLevelUI != null)
         {
             completeLevelUI.SetActive(true);
+
             Time.timeScale = 0f;
+
+           
         }
     }
 }

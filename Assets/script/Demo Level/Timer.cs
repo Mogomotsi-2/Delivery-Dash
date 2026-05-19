@@ -57,7 +57,7 @@ public class Timer : MonoBehaviour
                 timeRemaining -= Time.deltaTime;
                 DisplayTime(timeRemaining);
 
-                
+                // --- REFINED TICK LOGIC ---
                 // Sound only plays if time is BETWEEN the trigger and the stop time
                 if (timeRemaining <= countdownTriggerTime && timeRemaining > countdownStopTime)
                 {
