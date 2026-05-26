@@ -19,49 +19,43 @@ public class AudioManager : MonoBehaviour
     public AudioClip lightsOut;
 
     [Header("----- Fade Settings -----")]
-    [SerializeField] private float fadeInDuration = 2.0f; 
+    [SerializeField] private float fadeInDuration = 2.0f;
     [Range(0f, 1f)]
-    [SerializeField] private float targetVolume = 1.0f;    
+    [SerializeField] private float targetVolume = 1.0f;
 
     private void Start()
     {
         if (background != null && audioSource != null)
         {
             audioSource.clip = background;
-           
             StartCoroutine(FadeInBackgroundMusic());
         }
     }
 
-    public void PlaySFX(AudioClip clip)
+    // UPDATED: Added an optional volume parameter that defaults to 1.0f (Full Volume)
+    public void PlaySFX(AudioClip clip, float volume = 1.0f)
     {
         if (SFXSource != null && clip != null)
         {
-            SFXSource.PlayOneShot(clip);
+            // PlayOneShot accepts a second parameter to scale the volume of this specific play
+            SFXSource.PlayOneShot(clip, volume);
         }
     }
 
-   
     private IEnumerator FadeInBackgroundMusic()
     {
-        
         audioSource.volume = 0f;
         audioSource.Play();
 
         float currentTime = 0f;
 
-        
         while (currentTime < fadeInDuration)
         {
             currentTime += Time.deltaTime;
-
-            
             audioSource.volume = Mathf.Lerp(0f, targetVolume, currentTime / fadeInDuration);
-
-            yield return null; 
+            yield return null;
         }
 
-        
         audioSource.volume = targetVolume;
     }
 }

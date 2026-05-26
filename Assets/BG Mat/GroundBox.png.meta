@@ -116,12 +116,12 @@ TextureImporter:
       name: GroundBox_0
       rect:
         serializedVersion: 2
-        x: 389
+        x: 669
         y: 1
-        width: 851
+        width: 571
         height: 304
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: cc85a435b268d2d4fb251dd111e21515
     internalID: 0
     vertices: []
     indices: 

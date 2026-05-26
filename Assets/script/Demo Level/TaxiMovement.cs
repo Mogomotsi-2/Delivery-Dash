@@ -13,8 +13,12 @@ public class TaxiMovement : MonoBehaviour
 
     [Header("Horn Settings")]
     [SerializeField] private AudioClip hornSound;
-    [SerializeField] private float honkDistance = 10f; 
+    [SerializeField] private float honkDistance = 10f;
     [SerializeField] private float honkCooldown = 3f;
+
+    // NEW: Volume controller slider (0 = Muted, 1 = Full Volume)
+    [Range(0f, 1f)][SerializeField] private float hornVolume = 0.5f;
+
     [SerializeField] private Animator animator;
     private float nextHonkTime;
     private Transform playerTransform;
@@ -26,11 +30,9 @@ public class TaxiMovement : MonoBehaviour
 
     void Awake()
     {
-        
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
         if (audioObj != null) audioManager = audioObj.GetComponent<AudioManager>();
 
-        
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) playerTransform = player.transform;
     }
@@ -52,7 +54,6 @@ public class TaxiMovement : MonoBehaviour
             timer = isStopping ? stopDuration : Random.Range(minDriveTime, maxDriveTime);
         }
 
-       
         if (playerTransform != null && Time.time >= nextHonkTime)
         {
             float distance = Vector2.Distance(transform.position, playerTransform.position);
@@ -69,8 +70,8 @@ public class TaxiMovement : MonoBehaviour
     {
         if (audioManager != null && hornSound != null)
         {
-            audioManager.PlaySFX(hornSound);
-            
+            // UPDATED: Now passing the hornVolume value to the AudioManager
+            audioManager.PlaySFX(hornSound, hornVolume);
         }
     }
 
@@ -81,15 +82,16 @@ public class TaxiMovement : MonoBehaviour
         else
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
 
-        if (rb.linearVelocity.magnitude > 0.0f)
+        if (animator != null)
         {
-            animator.SetBool("isMoving", true);
+            if (rb.linearVelocity.magnitude > 0.0f)
+            {
+                animator.SetBool("isMoving", true);
+            }
+            else
+            {
+                animator.SetBool("isMoving", false);
+            }
         }
-        else
-        {
-            animator.SetBool("isMoving", false);
-        }
-
     }
-
 }

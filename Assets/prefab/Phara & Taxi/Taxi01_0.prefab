@@ -182,11 +182,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e09aab497352074f908db0eb15744cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  GameoverPanel: {fileID: 0}
-  panelTag: GameOverPanel
   playerTag: Player
   collisionSound: {fileID: 8300000, guid: 1db4c7f8fd0e4e2468333e743cf353be, type: 3}
-  gameManager: {fileID: 5655036769668828613, guid: 49d42773d8721e94d9ba6aa73eb64d9f, type: 3}
 --- !u!114 &8428873928284144407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,13 +196,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7362e97f9905554e8d203ce9c8edea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaxiMovement
-  driveSpeed: -5
+  driveSpeed: -15
   stopDuration: 5
   minDriveTime: 10
   maxDriveTime: 30
   hornSound: {fileID: 8300000, guid: bb409dcc77ef7654b9b3467243f63a5c, type: 3}
   honkDistance: 20
   honkCooldown: 10
+  hornVolume: 0.5
   animator: {fileID: 3759004937936133840}
 --- !u!95 &3759004937936133840
 Animator:

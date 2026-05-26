@@ -7,12 +7,6 @@ public class Timer : MonoBehaviour
     public Text timerText;
     private bool timerIsRunning = false;
 
-    [Header("Game Over Settings")]
-    public Image blackOverlay;
-    public float fadeSpeed = 2f;
-    [Range(0f, 1f)]
-    [SerializeField] private float maxOpacity = 1f;
-
     [Header("Audio Settings")]
     private AudioManager audioManager;
     [SerializeField] private AudioClip countdownTickSound;
@@ -24,7 +18,6 @@ public class Timer : MonoBehaviour
     [SerializeField] private float countdownStopTime = 0f;
 
     private float nextTickTime;
-    private bool isFading = false;
 
     private void Awake()
     {
@@ -39,13 +32,6 @@ public class Timer : MonoBehaviour
     {
         timerIsRunning = true;
         nextTickTime = countdownTriggerTime;
-
-        if (blackOverlay != null)
-        {
-            Color c = blackOverlay.color;
-            c.a = 0;
-            blackOverlay.color = c;
-        }
     }
 
     void Update()
@@ -57,7 +43,6 @@ public class Timer : MonoBehaviour
                 timeRemaining -= Time.deltaTime;
                 DisplayTime(timeRemaining);
 
-                
                 // Sound only plays if time is BETWEEN the trigger and the stop time
                 if (timeRemaining <= countdownTriggerTime && timeRemaining > countdownStopTime)
                 {
@@ -70,16 +55,14 @@ public class Timer : MonoBehaviour
             }
             else
             {
+                // --- TIMER EXPIRED LOGIC ---
                 timeRemaining = 0;
                 timerIsRunning = false;
                 DisplayTime(0);
-                isFading = true;
-            }
-        }
 
-        if (isFading && blackOverlay != null)
-        {
-            FadeToBlack();
+                // UPDATED: Skip fading completely and execute a fast Game Over screen
+                TriggerTimeOutGameOver();
+            }
         }
     }
 
@@ -91,16 +74,22 @@ public class Timer : MonoBehaviour
         }
     }
 
-    void FadeToBlack()
+    void TriggerTimeOutGameOver()
     {
-        Color c = blackOverlay.color;
-        c.a = Mathf.MoveTowards(c.a, maxOpacity, fadeSpeed * Time.deltaTime);
-        blackOverlay.color = c;
+        Debug.Log("Timer ran out! Instantly switching to Game Over.");
 
-        if (c.a >= maxOpacity)
+        if (GameManagerScript.instance != null)
         {
-            isFading = false;
+            GameManagerScript.instance.gameOver();
         }
+        else
+        {
+            Debug.LogWarning("Timer: No GameManagerScript instance found in the scene!");
+        }
+
+        // Configure cursor settings so the user can easily select the menu options
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     void DisplayTime(float timeToDisplay)

@@ -116,9 +116,9 @@ TextureImporter:
       name: GroundBox_0
       rect:
         serializedVersion: 2
-        x: 391
+        x: 669
         y: 6
-        width: 847
+        width: 569
         height: 73
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
