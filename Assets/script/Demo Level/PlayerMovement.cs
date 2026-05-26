@@ -3,7 +3,8 @@ using UnityEngine;
 public class PlayerMove : MonoBehaviour
 {
     [Header("Movement Settings")]
-    [SerializeField] private float speed = 10f;
+    // FIXED: Changed to public so PlayerSpeedBoost can modify it!
+    public float speed = 10f;
     [SerializeField] private float backwardSpeedMultiplier = 0.5f;
     [SerializeField] private float jumpForce = 12f;
     [SerializeField] private float gravityScale = 4f;
@@ -26,15 +27,18 @@ public class PlayerMove : MonoBehaviour
         jumpsRemaining = maxJumps;
     }
 
-
     private void Update()
     {
-
+        // FIXED: If the script component is disabled by StartLaunch, 
+        // Update() won't execute, preventing gravity and velocity bugs during the intro!
         float horizontalInput = Input.GetAxis("Horizontal");
         float moveSpeed = speed;
 
-        
-       
+        // Optional: Apply the backward multiplier if moving backward (left)
+        if (horizontalInput < 0)
+        {
+            moveSpeed *= backwardSpeedMultiplier;
+        }
 
         body.linearVelocity = new Vector2(horizontalInput * moveSpeed, body.linearVelocity.y);
 
@@ -43,14 +47,11 @@ public class PlayerMove : MonoBehaviour
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
             jumpsRemaining--;
 
-            animator.SetBool("isJumping", true);
+            if (animator != null) animator.SetBool("isJumping", true);
         }
+
         body.sharedMaterial = airMaterial;
-        
-
     }
-
-
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -58,17 +59,20 @@ public class PlayerMove : MonoBehaviour
         {
             jumpsRemaining = maxJumps;
 
-            animator.SetBool("isJumping", false);
+            if (animator != null) animator.SetBool("isJumping", false);
         }
         body.sharedMaterial = null;
     }
 
-     void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Coin"))
-            {
+        {
             Destroy(other.gameObject);
-            cm.coinCount++;
+            if (cm != null)
+            {
+                cm.coinCount++;
+            }
         }
     }
 }

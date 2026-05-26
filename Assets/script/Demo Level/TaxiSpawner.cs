@@ -27,7 +27,7 @@ public class TaxiSpawner : MonoBehaviour
             SpawnTaxi();
 
             // Randomize the wait time slightly for a more "natural" traffic feel
-            float randomWait = Random.Range(spawnInterval * 0.8f, spawnInterval * 1.2f);
+            float randomWait = Random.Range(spawnInterval * 1f, spawnInterval * 2f);
             yield return new WaitForSeconds(randomWait);
         }
     }
