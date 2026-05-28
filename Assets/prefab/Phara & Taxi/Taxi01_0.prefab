@@ -113,7 +113,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -197,9 +197,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaxiMovement
   driveSpeed: -15
-  stopDuration: 5
-  minDriveTime: 10
-  maxDriveTime: 30
+  stopDuration: 7.64
+  minDriveTime: 3.16
+  maxDriveTime: 14.11
   hornSound: {fileID: 8300000, guid: bb409dcc77ef7654b9b3467243f63a5c, type: 3}
   honkDistance: 20
   honkCooldown: 10

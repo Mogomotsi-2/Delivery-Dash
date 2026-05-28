@@ -3,12 +3,22 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-   public static bool GameIsPaused = false;
+    public static bool GameIsPaused = false;
 
     public GameObject pauseMenuUI;
 
     void Update()
     {
+        // FIX: If the GameManager exists and the Game Over UI is currently active, 
+        // ignore all Escape key inputs so the menus don't stack!
+        if (GameManagerScript.instance != null && GameManagerScript.instance.gameUI != null)
+        {
+            if (GameManagerScript.instance.gameUI.activeSelf)
+            {
+                return; // Exits Update early
+            }
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (GameIsPaused)
@@ -18,22 +28,24 @@ public class PauseMenu : MonoBehaviour
             else
             {
                 Pause();
-
             }
         }
     }
+
     public void Resume()
     {
         pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
         GameIsPaused = false;
     }
+
     void Pause()
     {
         pauseMenuUI.SetActive(true);
         Time.timeScale = 0f;
         GameIsPaused = true;
     }
+
     public void LoadMenu()
     {
         SceneManager.LoadScene("MainMenu");
@@ -78,7 +90,6 @@ public class PauseMenu : MonoBehaviour
     {
         SceneManager.LoadScene("Thanks for playing");
     }
-
 
     public void QuitGame()
     {

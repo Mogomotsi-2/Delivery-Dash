@@ -127,10 +127,10 @@ TextureImporter:
         serializedVersion: 2
         x: 545
         y: 98
-        width: 84
+        width: 372
         height: 75
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,77 +143,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Stall fruits_1
-      rect:
-        serializedVersion: 2
-        x: 641
-        y: 98
-        width: 75
-        height: 75
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 09e2d4f88dbfcaa40800000000000000
-      internalID: 5380952562336607888
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Stall fruits_2
-      rect:
-        serializedVersion: 2
-        x: 728
-        y: 98
-        width: 94
-        height: 75
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: afeecdd299a5f3a80800000000000000
-      internalID: -8484963558996775174
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Stall fruits_3
-      rect:
-        serializedVersion: 2
-        x: 822
-        y: 102
-        width: 94
-        height: 69
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4612412754b4e7c50800000000000000
-      internalID: 6664847260193661284
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3648889d4bf83ef459f2f1918d1bdb35
     internalID: 0
     vertices: []
     indices: 
@@ -227,6 +161,7 @@ TextureImporter:
       Stall fruits_1: 5380952562336607888
       Stall fruits_2: -8484963558996775174
       Stall fruits_3: 6664847260193661284
+      Stall fruits_4: 646721504
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

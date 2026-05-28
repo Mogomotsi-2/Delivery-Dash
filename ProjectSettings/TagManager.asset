@@ -11,6 +11,7 @@ TagManager:
   - Phara
   - Audio
   - Platform
+  - Spawner
   layers:
   - Default
   - TransparentFX

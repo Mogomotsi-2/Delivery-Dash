@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement; // REQUIRED for reloading the level from the beginning
 
 public class Timer : MonoBehaviour
 {
@@ -43,7 +44,6 @@ public class Timer : MonoBehaviour
                 timeRemaining -= Time.deltaTime;
                 DisplayTime(timeRemaining);
 
-                // Sound only plays if time is BETWEEN the trigger and the stop time
                 if (timeRemaining <= countdownTriggerTime && timeRemaining > countdownStopTime)
                 {
                     if (timeRemaining <= nextTickTime)
@@ -60,7 +60,7 @@ public class Timer : MonoBehaviour
                 timerIsRunning = false;
                 DisplayTime(0);
 
-                // UPDATED: Skip fading completely and execute a fast Game Over screen
+                // Executes the clean level restart sequence
                 TriggerTimeOutGameOver();
             }
         }
@@ -76,20 +76,15 @@ public class Timer : MonoBehaviour
 
     void TriggerTimeOutGameOver()
     {
-        Debug.Log("Timer ran out! Instantly switching to Game Over.");
+        Debug.Log("Timer ran out! Instantly reloading the level from the beginning.");
 
-        if (GameManagerScript.instance != null)
-        {
-            GameManagerScript.instance.gameOver();
-        }
-        else
-        {
-            Debug.LogWarning("Timer: No GameManagerScript instance found in the scene!");
-        }
-
-        // Configure cursor settings so the user can easily select the menu options
+        // Clean up UI Cursor states before the screen switches
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // FIXED: Grabs the name of whatever level you are currently playing, and reloads it clean
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(currentSceneName);
     }
 
     void DisplayTime(float timeToDisplay)

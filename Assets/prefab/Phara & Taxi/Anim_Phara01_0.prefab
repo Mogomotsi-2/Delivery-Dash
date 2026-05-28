@@ -301,4 +301,5 @@ MonoBehaviour:
   hornSound: {fileID: 0}
   honkDistance: 20
   honkCooldown: 10
+  hornVolume: 0.5
   animator: {fileID: 3759004937936133840, guid: cadbcc52f5636814f9cf58c227fbf626, type: 3}

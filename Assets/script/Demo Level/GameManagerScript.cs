@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using TMPro;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -10,14 +11,16 @@ public class GameManagerScript : MonoBehaviour
     public GameObject gameUI;
     public GameObject completeLevelUI;
 
+    [Header("Countdown UI Display")]
+    [SerializeField] private TextMeshProUGUI countdownText;
+
     [Header("Spawner Reference")]
     [SerializeField] private MonoBehaviour taxiSpawnerScript;
 
-    // --- NEW: COUNTDOWN STATE TRACKER ---
     public bool IsCountdownActive { get; private set; } = false;
 
-    // --- CHECKPOINT SYSTEM VARIABLES ---
     private Vector3 lastCheckpointPosition;
+    private float savedTimeRemaining;
     private bool hasCheckpoint = false;
     private GameObject playerInstance;
 
@@ -36,21 +39,32 @@ public class GameManagerScript : MonoBehaviour
         if (completeLevelUI != null) completeLevelUI.SetActive(false);
         if (gameUI != null) gameUI.SetActive(false);
 
+        if (countdownText != null) countdownText.gameObject.SetActive(false);
+
         Time.timeScale = 1f;
-        playerInstance = GameObject.FindGameObjectWithTag("Player");
+        FindPlayerInstance();
     }
 
-    void Start()
+    // Self-healing check to find the player if the reference ever drops
+    private void FindPlayerInstance()
     {
+        if (playerInstance == null)
+        {
+            playerInstance = GameObject.FindGameObjectWithTag("Player");
+
+            // Fallback search: If tag is missing, look up by component script type directly
+            if (playerInstance == null)
+            {
+                PlayerMove pm = Object.FindFirstObjectByType<PlayerMove>();
+                if (pm != null) playerInstance = pm.gameObject;
+            }
+        }
     }
 
-    void Update()
-    {
-    }
-
-    public void UpdateCheckpoint(Vector3 newPosition)
+    public void UpdateCheckpoint(Vector3 newPosition, float timeAtCheckpoint)
     {
         lastCheckpointPosition = newPosition;
+        savedTimeRemaining = timeAtCheckpoint;
         hasCheckpoint = true;
     }
 
@@ -65,6 +79,7 @@ public class GameManagerScript : MonoBehaviour
 
     public void restart()
     {
+        FindPlayerInstance();
         if (hasCheckpoint && playerInstance != null)
         {
             StartCoroutine(RespawnSequence());
@@ -78,21 +93,33 @@ public class GameManagerScript : MonoBehaviour
 
     private IEnumerator RespawnSequence()
     {
-        // 1. Turn on the countdown block so taxis freeze instantly
         IsCountdownActive = true;
 
         if (gameUI != null) gameUI.SetActive(false);
 
-        // 2. Clear out old clones
+        ToggleTaxiSpawning(false);
         ClearActiveTaxis();
 
-        // 3. Pause the taxi spawner script
-        ToggleTaxiSpawning(false);
+        // Ensure player target isn't null before modifying positions
+        FindPlayerInstance();
 
-        // 4. Teleport the player car and clear its physical forces
-        playerInstance.transform.position = lastCheckpointPosition;
-        Rigidbody2D rb = playerInstance.GetComponent<Rigidbody2D>();
-        PlayerMove moveScript = playerInstance.GetComponent<PlayerMove>();
+        float currentZ = playerInstance != null ? playerInstance.transform.position.z : 0f;
+        Vector3 targetRespawnPosition = new Vector3(lastCheckpointPosition.x, lastCheckpointPosition.y, currentZ);
+
+        if (playerInstance != null)
+        {
+            playerInstance.transform.position = targetRespawnPosition;
+        }
+
+        Timer levelTimer = Object.FindFirstObjectByType<Timer>();
+        if (levelTimer != null)
+        {
+            levelTimer.timeRemaining = savedTimeRemaining;
+        }
+
+        // Cache player physics components
+        Rigidbody2D rb = playerInstance != null ? playerInstance.GetComponent<Rigidbody2D>() : null;
+        PlayerMove moveScript = playerInstance != null ? playerInstance.GetComponent<PlayerMove>() : null;
 
         if (rb != null)
         {
@@ -100,6 +127,7 @@ public class GameManagerScript : MonoBehaviour
             rb.angularVelocity = 0f;
         }
 
+        // Turn OFF driving input handling safely during countdown frames
         if (moveScript != null) moveScript.enabled = false;
 
         Time.timeScale = 1f;
@@ -107,22 +135,48 @@ public class GameManagerScript : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        // 5. Preparation countdown (3 Seconds)
-        Debug.Log("Get Ready... 3");
-        yield return new WaitForSeconds(1f);
-        Debug.Log("2");
-        yield return new WaitForSeconds(1f);
-        Debug.Log("1");
-        yield return new WaitForSeconds(1f);
-        Debug.Log("GO!");
+        if (countdownText != null)
+        {
+            countdownText.gameObject.SetActive(true);
+        }
 
-        // 6. Countdown complete! Turn everything back on safely
+        // Countdown sequence loops
+        if (countdownText != null) countdownText.text = "GET READY...\n3";
+        ClearActiveTaxis();
+        yield return new WaitForSeconds(1f);
+
+        if (countdownText != null) countdownText.text = "2";
+        ClearActiveTaxis();
+        yield return new WaitForSeconds(1f);
+
+        if (countdownText != null) countdownText.text = "1";
+        ClearActiveTaxis();
+        yield return new WaitForSeconds(1f);
+
+        if (countdownText != null) countdownText.text = "GO!";
+
+        // CRITICAL RECOVERY: Turn off internal global block flag BEFORE turning movement on
         IsCountdownActive = false;
 
-        if (moveScript != null) moveScript.enabled = true;
+        // Force reactivate player movement input mechanics
+        if (moveScript != null)
+        {
+            moveScript.enabled = true;
+            moveScript.TriggerRespawnShield(); // Wake up shield parameters safely
+            Debug.Log("GameManager: Successfully enabled PlayerMove script!");
+        }
+        else
+        {
+            Debug.LogError("GameManager: Could not find PlayerMove component on the player object!");
+        }
+
         ToggleTaxiSpawning(true);
 
-        
+        yield return new WaitForSeconds(0.5f);
+        if (countdownText != null)
+        {
+            countdownText.gameObject.SetActive(false);
+        }
     }
 
     private void ClearActiveTaxis()
@@ -135,9 +189,9 @@ public class GameManagerScript : MonoBehaviour
             {
                 Destroy(taxi);
             }
-            else
+            else if (taxi.name != "Taxi01_0" && taxi.transform.parent != null)
             {
-                Debug.Log("GameManager: Protected master scene layout object: " + taxi.name);
+                Destroy(taxi);
             }
         }
     }
@@ -152,10 +206,6 @@ public class GameManagerScript : MonoBehaviour
             {
                 taxiSpawnerScript.Invoke("Start", 0f);
             }
-        }
-        else
-        {
-            Debug.LogError("GameManager: Please drag your Spawner component into the Taxi Spawner Script slot in the Inspector!");
         }
     }
 
