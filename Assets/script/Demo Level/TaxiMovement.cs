@@ -28,6 +28,9 @@ public class TaxiMovement : MonoBehaviour
     private bool isStopping = false;
     private float timer;
 
+    // STATIC SWITCH: Shared across EVERY taxi in the scene to track post-launch spawning
+    private static bool hasFirstTaxiSpawnedPostLaunch = false;
+
     void Awake()
     {
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
@@ -42,10 +45,27 @@ public class TaxiMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.freezeRotation = true;
         timer = Random.Range(minDriveTime, maxDriveTime);
+
+        // Check if the player has already launched AND the countdown is completely over
+        if (GameManagerScript.instance != null && !GameManagerScript.instance.IsCountdownActive)
+        {
+            // If this is the first taxi to spawn after launch, flip the global switch!
+            if (!hasFirstTaxiSpawnedPostLaunch)
+            {
+                hasFirstTaxiSpawnedPostLaunch = true;
+            }
+
+            // Honk normally since the game is in full swing
+            PlayHorn();
+        }
+
+        // Put the standard proximity honker on its initial cooldown layout
+        nextHonkTime = Time.time + honkCooldown;
     }
 
     void Update()
     {
+        // If the countdown is running, hold everything and stay dead silent
         if (GameManagerScript.instance != null && GameManagerScript.instance.IsCountdownActive)
         {
             return;
@@ -59,7 +79,8 @@ public class TaxiMovement : MonoBehaviour
             timer = isStopping ? stopDuration : Random.Range(minDriveTime, maxDriveTime);
         }
 
-        if (playerTransform != null && Time.time >= nextHonkTime)
+        // Continuous proximity-based honking loop (Only triggers if the first spawn has occurred)
+        if (playerTransform != null && Time.time >= nextHonkTime && hasFirstTaxiSpawnedPostLaunch)
         {
             float distance = Vector2.Distance(transform.position, playerTransform.position);
 
@@ -86,7 +107,6 @@ public class TaxiMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
 
-            // BULLETPROOF CHECK: Only sets parameter if animator component is active, enabled, AND has a valid controller file
             if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
             {
                 animator.SetBool("isMoving", false);
@@ -105,7 +125,6 @@ public class TaxiMovement : MonoBehaviour
         }
 
         // 3. Dynamic Animation State Pipeline Update
-        // BULLETPROOF CHECK: Prevents the "Animator is not playing an AnimatorController" spam forever
         if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
         {
             if (rb.linearVelocity.magnitude > 0.01f)
@@ -116,6 +135,16 @@ public class TaxiMovement : MonoBehaviour
             {
                 animator.SetBool("isMoving", false);
             }
+        }
+    }
+
+    // Optional Safety Cleanup: Resets the static state when the level reloads or changes
+    private void OnDestroy()
+    {
+        // If there are no taxis left on screen, reset the switch for the next run sequence
+        if (Object.FindFirstObjectByType<TaxiMovement>() == null)
+        {
+            hasFirstTaxiSpawnedPostLaunch = false;
         }
     }
 }

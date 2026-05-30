@@ -12,28 +12,28 @@ EditorBuildSettings:
     path: Assets/Scenes/Instructions.unity
     guid: 2f1f65db115425b439fcaed41f115c53
   - enabled: 1
-    path: Assets/Scenes/Demo Level.unity
+    path: Assets/Scenes/Level 0 Demo Level.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/Warning Level 1.unity
     guid: 1a35085b4fe49aa45abd08054f544b72
   - enabled: 1
-    path: Assets/Scenes/JHB CBD.unity
+    path: Assets/Scenes/Level 1 JHB CBD.unity
     guid: 56e366bf93b288a4aa4ff3d50f2a68c0
   - enabled: 1
-    path: Assets/Scenes/PTA CBD.unity
+    path: Assets/Scenes/Level 2 PTA CBD.unity
     guid: a29e251ff6fe92c4bb5e5e79fc5975eb
   - enabled: 1
     path: Assets/Scenes/Warning Level 3.unity
     guid: 6609dc4687318854abfe2670277ba0ec
   - enabled: 1
-    path: Assets/Scenes/DBN CBD.unity
+    path: Assets/Scenes/Level 3 DBN CBD.unity
     guid: 4e2beb666be018c48ac8d4af4d5932bd
   - enabled: 1
     path: Assets/Scenes/Warning Level 4.unity
     guid: 6370435a3114c084c9dbe8ce8a2b6c4c
   - enabled: 1
-    path: Assets/Scenes/CPT CBD.unity
+    path: Assets/Scenes/Level 4 CPT CBD.unity
     guid: f854340353c771d4e98f4074da042598
   - enabled: 1
     path: Assets/Scenes/Thanks for playing.unity

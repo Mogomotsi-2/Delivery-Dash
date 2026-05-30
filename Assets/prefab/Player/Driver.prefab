@@ -278,12 +278,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   speed: 20
   backwardSpeedMultiplier: 0.2
-  jumpForce: 16
-  gravityScale: 3
+  jumpForce: 20
+  gravityScale: 3.5
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   maxJumps: 1
-  shieldDuration: 3
+  shieldDuration: 5
   cm: {fileID: 0}
 --- !u!114 &5676706675996959123
 MonoBehaviour:
@@ -390,6 +390,10 @@ PrefabInstance:
     - target: {fileID: 4267567981993206251, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5622883742445083018, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 8367200034492403502, guid: 63bb62f07e26e7243b6d50f2708d5bf0, type: 3}
       propertyPath: m_Name

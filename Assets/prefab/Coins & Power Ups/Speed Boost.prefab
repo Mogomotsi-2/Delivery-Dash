@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b726d84cd9436a408a51c3e494c258b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speedMultiplier: 1.5
+  speedMultiplier: 2
   boostDuration: 5
 --- !u!58 &667326390817862925
 CircleCollider2D:

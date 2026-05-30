@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class TimeBoost : MonoBehaviour
 {
@@ -10,73 +11,79 @@ public class TimeBoost : MonoBehaviour
     [SerializeField] private Color pickupFlashColor = Color.green;
 
     [Header("Popup Text Settings")]
-    // Drag your nested Canvas or Text object here from the Hierarchy
     [SerializeField] private GameObject popupTextObject;
     [SerializeField] private float displayDuration = 1.5f;
+    [SerializeField] private float floatSpeed = 1.0f;
 
     private bool isCollected = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Prevent double pickups
         if (!isCollected && other.CompareTag("Player"))
         {
             isCollected = true;
 
+            // 1. Add the bonus time
             Timer levelTimer = Object.FindFirstObjectByType<Timer>();
-
             if (levelTimer != null)
             {
                 levelTimer.timeRemaining += timeBonusAmount;
                 Debug.Log($"+{timeBonusAmount}s added! New remaining time: {levelTimer.timeRemaining}");
             }
 
-            // Start the visual flash on Stanley and the floating text effect
+            // 2. Start the sequence that hides visuals first and destroys later
             PlayerMove player = other.GetComponent<PlayerMove>();
-            StartCoroutine(FlashPlayerAndPopup(player));
+            StartCoroutine(PickupAndDisplaySequence(player));
         }
     }
 
-    private IEnumerator FlashPlayerAndPopup(PlayerMove player)
+    private IEnumerator PickupAndDisplaySequence(PlayerMove player)
     {
-        // 1. Hide the main pickup art sprite instantly so it looks collected
-        GetComponent<Collider2D>().enabled = false;
+        // STEP A: Turn off the collider immediately so Stanley can't trigger it again
+        Collider2D collider = GetComponent<Collider2D>();
+        if (collider != null) collider.enabled = false;
 
-        // If your art is on a child object, hide it. Otherwise hide this object's renderer safely
-        if (transform.childCount > 0 && transform.GetChild(0).name != popupTextObject.name)
-            transform.GetChild(0).gameObject.SetActive(false);
-        else if (GetComponent<SpriteRenderer>() != null)
-            GetComponent<SpriteRenderer>().enabled = false;
+        // STEP B: Hide the clock sprite renderer immediately so it looks "collected"
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null) spriteRenderer.enabled = false;
 
-        // 2. Flash Stanley's car color briefly
-        if (player != null)
+        // If your sprite artwork is hidden inside a child object, turn off all children EXCEPT the text
+        for (int i = 0; i < transform.childCount; i++)
         {
-            SpriteRenderer playerSprite = player.GetComponent<SpriteRenderer>();
-            if (playerSprite != null)
+            GameObject child = transform.GetChild(i).gameObject;
+            if (child != popupTextObject)
             {
-                Color originalColor = playerSprite.color;
-                playerSprite.color = pickupFlashColor;
-
-                // Trigger the text floating coroutine running alongside this flash
-                if (popupTextObject != null)
-                {
-                    yield return StartCoroutine(FloatTextRoutine());
-                }
-                else
-                {
-                    yield return new WaitForSeconds(0.2f);
-                }
-
-                playerSprite.color = originalColor;
+                child.SetActive(false);
             }
         }
-        else
+
+        // STEP C: Flash Stanley's car color quickly (runs side-by-side)
+        if (player != null)
         {
-            // Fallback if player component isn't accessible
-            if (popupTextObject != null) yield return StartCoroutine(FloatTextRoutine());
+            StartCoroutine(FlashPlayerOnly(player));
         }
 
-        // 3. Destroy the pickup object completely when done
+        // STEP D: Turn on and float the text (This holds up the script destruction)
+        if (popupTextObject != null)
+        {
+            yield return StartCoroutine(FloatTextRoutine());
+        }
+
+        // STEP E: Now that the text is completely finished, destroy the game object safely!
         Destroy(gameObject);
+    }
+
+    private IEnumerator FlashPlayerOnly(PlayerMove player)
+    {
+        SpriteRenderer playerSprite = player.GetComponent<SpriteRenderer>();
+        if (playerSprite != null)
+        {
+            Color originalColor = playerSprite.color;
+            playerSprite.color = pickupFlashColor;
+            yield return new WaitForSeconds(0.2f);
+            playerSprite.color = originalColor;
+        }
     }
 
     private IEnumerator FloatTextRoutine()
@@ -84,15 +91,19 @@ public class TimeBoost : MonoBehaviour
         popupTextObject.SetActive(true);
 
         float elapsed = 0f;
-        // The text will move relative to the pickup's initial world spot
+        Vector3 startPos = popupTextObject.transform.position;
+
         while (elapsed < displayDuration)
         {
             // Gently lift the text up along the Y-axis over time
-            popupTextObject.transform.position += new Vector3(0f, 1.2f * Time.deltaTime, 0f);
+            popupTextObject.transform.position += new Vector3(0f, floatSpeed * Time.deltaTime, 0f);
             elapsed += Time.deltaTime;
             yield return null;
         }
 
         popupTextObject.SetActive(false);
+
+        // Reset the position back to the original spot for prefab structural stability
+        popupTextObject.transform.position = startPos;
     }
 }

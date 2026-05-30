@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1856074394380405394
 RectTransform:
   m_ObjectHideFlags: 0
@@ -119,7 +119,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5322970312591998242
 RectTransform:
   m_ObjectHideFlags: 0
@@ -384,4 +384,5 @@ MonoBehaviour:
   timeBonusAmount: 10
   pickupFlashColor: {r: 0, g: 1, b: 0, a: 1}
   popupTextObject: {fileID: 637347342927541761}
-  displayDuration: 3
+  displayDuration: 2
+  floatSpeed: 1.5
