@@ -6,13 +6,13 @@ public class StartLaunch : MonoBehaviour
     [Header("Garage Settings")]
     [SerializeField] private Animator garageAnimator;
     [SerializeField] private string openTriggerName = "Open";
-    [SerializeField] private float timeForDoorToOpen = 3.5f; 
+    [SerializeField] private float timeForDoorToOpen = 3.5f;
 
     [Header("Launch Settings")]
     [SerializeField] private float launchForceUp = 25f;
     [SerializeField] private float launchForceForward = 15f;
 
-    
+
     [SerializeField] private float launchForceZ = -2f;
     [SerializeField] private float zTransitionSpeed = 5f;
 
@@ -65,7 +65,7 @@ public class StartLaunch : MonoBehaviour
             if (audioManager != null && launchSound != null)
                 audioManager.PlaySFX(launchSound);
 
-            
+
             Vector2 launchDirection = new Vector2(launchForceForward, launchForceUp);
             rb.AddForce(launchDirection, ForceMode2D.Impulse);
 
@@ -77,12 +77,12 @@ public class StartLaunch : MonoBehaviour
         }
     }
 
-   
+
     private IEnumerator SimulateZDepth(Transform playerTransform)
     {
         float targetZ = playerTransform.position.z + launchForceZ;
         float elapsed = 0;
-        float duration = lockControlDuration; 
+        float duration = lockControlDuration;
 
         Vector3 startPos = playerTransform.position;
 
@@ -90,7 +90,7 @@ public class StartLaunch : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            
+
             float newZ = Mathf.Lerp(startPos.z, targetZ, elapsed / duration);
             playerTransform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, newZ);
 

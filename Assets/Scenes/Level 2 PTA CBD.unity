@@ -9154,7 +9154,7 @@ PrefabInstance:
       objectReference: {fileID: 382278200}
     - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: speed
-      value: 15
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: animator
@@ -9224,6 +9224,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5488061843840080281, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100.85655
+      objectReference: {fileID: 0}
+    - target: {fileID: 5488061843840080281, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -27.024
+      objectReference: {fileID: 0}
     - target: {fileID: 7121928598264702911, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_Name
       value: Driver
@@ -9234,7 +9242,7 @@ PrefabInstance:
       objectReference: {fileID: 669775322653502685, guid: cadbcc52f5636814f9cf58c227fbf626, type: 3}
     - target: {fileID: 8682965142356654301, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: spawnInterval
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8818801803989027481, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_Enabled

@@ -19,7 +19,18 @@ public class EndTrigger : MonoBehaviour
         {
             isFinished = true;
 
-            // --- NEW: SHUT DOWN THE SPAWNER OBJECT IMMEDIATELY ---
+            // --- NEW: STOP THE LEVEL TIMER IMMEDIATELY ---
+            Timer levelTimer = Object.FindFirstObjectByType<Timer>();
+            if (levelTimer != null)
+            {
+                levelTimer.StopTimer(); // Freezes the countdown instantly for the cutscene
+            }
+            else
+            {
+                Debug.LogWarning("EndTrigger: Could not find Timer script in the scene to stop the clock!");
+            }
+
+            // SHUT DOWN THE SPAWNER OBJECT IMMEDIATELY
             DisableSpawnersInScene();
 
             PlayerMove player = other.GetComponent<PlayerMove>();
@@ -42,18 +53,16 @@ public class EndTrigger : MonoBehaviour
         foreach (GameObject spawner in spawners)
         {
             // 2. Try to disable common spawner script types if they exist on the object
-            // This disables the custom script component box without deleting the object itself
             MonoBehaviour[] scripts = spawner.GetComponents<MonoBehaviour>();
             foreach (MonoBehaviour script in scripts)
             {
-                // Disables the spawner logic script so its internal Spawn timers freeze instantly
                 script.enabled = false;
             }
 
             Debug.Log($"EndTrigger: Successfully shut down spawner mechanics on: {spawner.name}");
         }
 
-        // 3. OPTIONAL CLEANUP: Clean up any active taxis remaining on screen so Stanley doesn't hit them
+        // 3. CLEANUP: Clean up any active taxis remaining on screen so Stanley doesn't hit them
         GameObject[] activeTaxis = GameObject.FindGameObjectsWithTag("Taxi");
         foreach (GameObject taxi in activeTaxis)
         {
@@ -74,7 +83,13 @@ public class EndTrigger : MonoBehaviour
         // 2. TAKE OVER DRIVER INPUTS
         player.enabled = false;
 
+        // Clear player velocity immediately so previous physics don't mess up the auto-drive start
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        }
+
         Animator animator = player.GetComponent<Animator>();
 
         if (animator != null && animator.runtimeAnimatorController != null)
@@ -103,7 +118,7 @@ public class EndTrigger : MonoBehaviour
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
         }
 
-        if (animator != null && animator.runtimeAnimatorController != null)
+        if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
         {
             animator.SetBool("isMoving", false);
         }

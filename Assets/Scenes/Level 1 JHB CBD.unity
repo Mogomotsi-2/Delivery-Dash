@@ -29022,6 +29022,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 4202617351568427669, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4913704868315924596, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 1.0927734
@@ -39878,7 +39882,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5488061843840080281, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_LocalScale.y
-      value: 100
+      value: 87.4
       objectReference: {fileID: 0}
     - target: {fileID: 5488061843840080281, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -39886,7 +39890,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5488061843840080281, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -20.6
+      value: -26.922
       objectReference: {fileID: 0}
     - target: {fileID: 5924024750279290664, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
@@ -39938,7 +39942,7 @@ PrefabInstance:
       objectReference: {fileID: 669775322653502685, guid: cadbcc52f5636814f9cf58c227fbf626, type: 3}
     - target: {fileID: 8682965142356654301, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: spawnInterval
-      value: 4
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8818801803989027481, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_Enabled

@@ -9,16 +9,27 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        // FIX: If the GameManager exists and the Game Over UI is currently active, 
-        // ignore all Escape key inputs so the menus don't stack!
-        if (GameManagerScript.instance != null && GameManagerScript.instance.gameUI != null)
+        // 1. BLOCK PAUSE MENUS IF GAME OVER OR WIN CONDITIONS ARE MET
+        if (GameManagerScript.instance != null)
         {
-            if (GameManagerScript.instance.gameUI.activeSelf)
+            // If your GameManager tracks level completion or game over states directly:
+            // (e.g., checking if a specific panel like gameOverPanel is active instead of the regular gameplay HUD)
+
+            // Check if your Game Manager script has an explicit level completed state running
+            // or if the underlying countdown/gameplay loop has ended negatively.
+
+            // Assuming your GameManager uses a method or variable for your Win/Lose screen panels:
+            // Let's check if the countdown is frozen or if the level timer has been killed by the finish line
+            Timer levelTimer = Object.FindFirstObjectByType<Timer>();
+
+            // If the finish line trigger has completely turned off the level timer logic, lock out pausing!
+            if (levelTimer != null && !levelTimer.enabled)
             {
-                return; // Exits Update early
+                return; // Exits Update early so you can't pause during the auto-drive cinematic finish
             }
         }
 
+        // 2. STANDARD ESCAPE INPUT LISTENER
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (GameIsPaused)
@@ -53,12 +64,12 @@ public class PauseMenu : MonoBehaviour
 
     public void PTACBD()
     {
-        SceneManager.LoadScene("PTA CBD");
+        SceneManager.LoadScene("Level 2 PTA CBD");
     }
 
     public void JHBCBD()
     {
-        SceneManager.LoadScene("JHB CBD");
+        SceneManager.LoadScene("Level 1JHB CBD");
     }
 
     public void WARN1()
@@ -78,12 +89,12 @@ public class PauseMenu : MonoBehaviour
 
     public void DBNCBD()
     {
-        SceneManager.LoadScene("DBN CBD");
+        SceneManager.LoadScene("Level 3 DBN CBD");
     }
 
     public void CPTCBD()
     {
-        SceneManager.LoadScene("CPT CBD");
+        SceneManager.LoadScene("Level 4 CPT CBD");
     }
 
     public void THANKYOU()

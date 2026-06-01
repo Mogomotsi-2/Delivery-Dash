@@ -66,6 +66,13 @@ public class Timer : MonoBehaviour
         }
     }
 
+    // --- NEW: PUBLIC METHOD TO FREEZE THE CLOCK FOR CUTSCENES ---
+    public void StopTimer()
+    {
+        timerIsRunning = false;
+        Debug.Log($"Timer explicitly stopped via external script trigger. Saved at: {timeRemaining}s");
+    }
+
     void PlayTickSFX()
     {
         if (audioManager != null && countdownTickSound != null)

@@ -35,7 +35,10 @@ public class GameManagerScript : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
 
+    void Start()
+    {
         if (completeLevelUI != null) completeLevelUI.SetActive(false);
         if (gameUI != null) gameUI.SetActive(false);
 
@@ -45,14 +48,14 @@ public class GameManagerScript : MonoBehaviour
         FindPlayerInstance();
     }
 
-    // Self-healing check to find the player if the reference ever drops
+    // Check to find the player if the reference ever drops
     private void FindPlayerInstance()
     {
         if (playerInstance == null)
         {
             playerInstance = GameObject.FindGameObjectWithTag("Player");
 
-            // Fallback search: If tag is missing, look up by component script type directly
+            // If tag is missing, look up by component script type directly
             if (playerInstance == null)
             {
                 PlayerMove pm = Object.FindFirstObjectByType<PlayerMove>();
@@ -155,14 +158,14 @@ public class GameManagerScript : MonoBehaviour
 
         if (countdownText != null) countdownText.text = "GO!";
 
-        // CRITICAL RECOVERY: Turn off internal global block flag BEFORE turning movement on
+        // Turn off internal global block flag BEFORE turning movement on
         IsCountdownActive = false;
 
         // Force reactivate player movement input mechanics
         if (moveScript != null)
         {
             moveScript.enabled = true;
-            moveScript.TriggerRespawnShield(); // Wake up shield parameters safely
+            moveScript.TriggerRespawnShield();
             Debug.Log("GameManager: Successfully enabled PlayerMove script!");
         }
         else

@@ -9,7 +9,7 @@ public class Checkpoint : MonoBehaviour
     [SerializeField] private Animator checkpointAnimator;
 
     [Header("Popup Indicator Text Settings")]
-    // Drag your nested Canvas or Text object here
+    
     [SerializeField] private GameObject popupTextObject;
     [SerializeField] private float displayDuration = 2f;
 
@@ -17,7 +17,7 @@ public class Checkpoint : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Safety check to ensure it only fires once and only for the player
+        // Check to ensure it only fires once and only for the player
         if (!isActivated && other.CompareTag("Player"))
         {
             isActivated = true;
@@ -68,7 +68,7 @@ public class Checkpoint : MonoBehaviour
     {
         popupTextObject.SetActive(true);
 
-        // Optional basic movement: make it float upwards slightly over time
+        // Make it float upwards slightly over time
         float elapsed = 0f;
         Vector3 startPos = popupTextObject.transform.position;
 

@@ -187,7 +187,7 @@ MonoBehaviour:
   fallingDeath: {fileID: 8300000, guid: 816854abd9a632b4d893b814f869563f, type: 3}
   lightsOut: {fileID: 8300000, guid: 0b00d66720a9a3e48a03c7f58f495c08, type: 3}
   fadeInDuration: 3
-  targetVolume: 1
+  targetVolume: 0.5
 --- !u!1 &4570385814167866760
 GameObject:
   m_ObjectHideFlags: 0
