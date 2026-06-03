@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3819041471423899631}
   - component: {fileID: 7356521207295977874}
   - component: {fileID: 4949561001497808074}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,9 +123,9 @@ GameObject:
   - component: {fileID: 5263339422525914649}
   - component: {fileID: 5264519400937796406}
   - component: {fileID: 5950141360115272894}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall_1 Last Delivery
-  m_TagString: Untagged
+  m_TagString: Checkpoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -284,7 +284,7 @@ GameObject:
   - component: {fileID: 2038962195610443931}
   - component: {fileID: 3857273061534425293}
   - component: {fileID: 6384047907898132194}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: FINISHED
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -421,7 +421,7 @@ GameObject:
   - component: {fileID: 5165870270998281552}
   - component: {fileID: 1054410721512438950}
   - component: {fileID: 439708096665135852}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -532,7 +532,7 @@ GameObject:
   - component: {fileID: 2857007372931442590}
   - component: {fileID: 4646098678936705533}
   - component: {fileID: 4863077109708726870}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -643,7 +643,7 @@ GameObject:
   - component: {fileID: 8535650889196383589}
   - component: {fileID: 4061917890440417348}
   - component: {fileID: 380069602393877039}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -755,7 +755,7 @@ GameObject:
   - component: {fileID: 1923897449749053612}
   - component: {fileID: 1203075026046251791}
   - component: {fileID: 2292045518082445401}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: CheckpointUICanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -856,7 +856,7 @@ GameObject:
   - component: {fileID: 8690594604338703932}
   - component: {fileID: 1265142192419477427}
   - component: {fileID: 7500828467874082396}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -966,7 +966,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4581939002120964570}
   - component: {fileID: 761973590867785060}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall fruits_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

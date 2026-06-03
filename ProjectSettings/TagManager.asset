@@ -12,6 +12,7 @@ TagManager:
   - Audio
   - Platform
   - Spawner
+  - Checkpoint
   layers:
   - Default
   - TransparentFX
@@ -24,7 +25,7 @@ TagManager:
   - Coin
   - Ground
   - Player
-  - 
+  - Checkpoint
   - 
   - 
   - 

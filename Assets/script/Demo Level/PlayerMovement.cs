@@ -1,12 +1,25 @@
 using UnityEngine;
 using System.Collections;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMove : MonoBehaviour
 {
-    [Header("Movement Settings")]
-    public float speed = 10f;
+    // --- STATE MACHINE ---
+    public enum PlayerState { Driving, OnFoot }
+
+    [Header("Player State")]
+    public PlayerState currentState = PlayerState.Driving;
+
+    [Header("Movement Settings (Bike)")]
+    [SerializeField] private float speed = 10f;                 // backing field for BikeSpeed
     [SerializeField] private float backwardSpeedMultiplier = 0.5f;
     [SerializeField] private float jumpForce = 12f;
+
+    [Header("Movement Settings (On Foot)")]
+    [SerializeField] private float walkingSpeed = 5f;           // backing field for WalkingSpeed
+    [SerializeField] private float walkingJumpForce = 8f;
+
+    [Header("Base Setup")]
     [SerializeField] private float gravityScale = 4f;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Animator animator;
@@ -15,26 +28,60 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private int maxJumps = 1;
     private int jumpsRemaining;
 
-    // --- SHIELD SYSTEM VARIABLES ---
+    // --- INVINCIBILITY / SHIELD ---
     public bool isInvincible { get; private set; } = false;
     [Header("Shield Feedback")]
     [SerializeField] private float shieldDuration = 3f;
 
+    [Header("Custom Dismount / Return Settings")]
+    [SerializeField] private string bikeResetTrigger = "GetOnBike";
+
+    [Header("Crash Handling")]
+    [SerializeField] private float postCrashStunTime = 0.25f; // brief lockout so the transition reads
+    private float stunTimer = 0f;
+
+    [Header("Physics Materials (Optional)")]
+    [SerializeField] private PhysicsMaterial2D airMaterial; // assign only if you really need mid-air friction
+
     private Rigidbody2D body;
     public CoinManager cm;
-    private PhysicsMaterial2D airMaterial;
+
+    // --- Public properties for safe external access (e.g., SpeedBoost) ---
+    public float BikeSpeed
+    {
+        get { return speed; }
+        set { speed = Mathf.Max(0f, value); }
+    }
+
+    public float WalkingSpeed
+    {
+        get { return walkingSpeed; }
+        set { walkingSpeed = Mathf.Max(0f, value); }
+    }
+
+    // --- Animator parameter hashes (must match Animator parameter names) ---
+    private static readonly int Param_IsOnFoot = Animator.StringToHash("isOnFoot");
+    private static readonly int Param_IsMoving = Animator.StringToHash("isMoving");       // bike locomotion
+    private static readonly int Param_IsReversing = Animator.StringToHash("isReversing");     // note spelling from your controller
+    private static readonly int Param_IsRunning = Animator.StringToHash("isRunning");      // on-foot locomotion
+    private static readonly int Param_IsJumpingBike = Animator.StringToHash("isJumping");      // bike jump flag
+    private static readonly int Param_IsJumpingFoot = Animator.StringToHash("isJumpingOnFoot");// on-foot jump flag
+    private static readonly int Param_IsBoosting = Animator.StringToHash("isBoosting");     // optional
+    private static readonly int Param_GetOnBike = Animator.StringToHash("GetOnBike");      // trigger
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         body.gravityScale = gravityScale;
         body.freezeRotation = true;
-        jumpsRemaining = maxJumps;
 
         if (spriteRenderer == null)
-        {
             spriteRenderer = GetComponent<SpriteRenderer>();
-        }
+
+        if (animator == null)
+            animator = GetComponent<Animator>();
+
+        jumpsRemaining = maxJumps;
     }
 
     private void OnEnable()
@@ -52,59 +99,158 @@ public class PlayerMove : MonoBehaviour
 
         if (animator != null)
         {
-            animator.SetBool("isJumping", false);
-            // Reset movement states on enable
-            animator.SetBool("isMoving", false);
-            animator.SetBool("isReversing", false);
+            animator.SetBool(Param_IsJumpingBike, false);
+            animator.SetBool(Param_IsJumpingFoot, false);
+            animator.SetBool(Param_IsMoving, false);
+            animator.SetBool(Param_IsReversing, false);
+            animator.SetBool(Param_IsRunning, false);
+            animator.SetBool(Param_IsBoosting, false);
+            // isOnFoot is driven by state changes below
         }
     }
 
     private void Update()
     {
+        // Countdown gate: freeze horizontal movement during pre-game countdown
         if (GameManagerScript.instance != null && GameManagerScript.instance.IsCountdownActive)
         {
             if (body != null)
-            {
                 body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
-            }
-            // Clear movement states during countdown
+
             if (animator != null)
             {
-                animator.SetBool("isMoving", false);
-                animator.SetBool("isReversing", false);
+                animator.SetBool(Param_IsMoving, false);
+                animator.SetBool(Param_IsReversing, false);
+                animator.SetBool(Param_IsRunning, false);
             }
             return;
         }
 
-        float horizontalInput = Input.GetAxis("Horizontal");
-        float moveSpeed = speed;
-
-        if (horizontalInput < 0)
+        // Brief stun after crash/dismount
+        if (stunTimer > 0f)
         {
-            moveSpeed *= backwardSpeedMultiplier;
+            stunTimer -= Time.deltaTime;
+            if (body != null)
+                body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+
+            if (animator != null)
+            {
+                animator.SetBool(Param_IsMoving, false);
+                animator.SetBool(Param_IsReversing, false);
+                animator.SetBool(Param_IsRunning, false);
+            }
+            return;
         }
 
+        // Input
+        float horizontalInput = Input.GetAxis("Horizontal");
+        bool jumpPressed = Input.GetKeyDown(KeyCode.W); // or Input.GetButtonDown("Jump")
+
+        // State-specific movement
+        if (currentState == PlayerState.Driving)
+        {
+            HandleDriving(horizontalInput, jumpPressed);
+        }
+        else
+        {
+            HandleOnFoot(horizontalInput, jumpPressed);
+        }
+
+        // Optional mid-air material
+        if (airMaterial != null)
+            body.sharedMaterial = airMaterial;
+    }
+
+    private void HandleDriving(float horizontalInput, bool jumpPressed)
+    {
+        float moveSpeed = horizontalInput < 0 ? speed * backwardSpeedMultiplier : speed;
         body.linearVelocity = new Vector2(horizontalInput * moveSpeed, body.linearVelocity.y);
 
-        // --- FIXED: UPDATING THE ANIMATOR PARAMETERS ---
         if (animator != null)
         {
-            // 1. Check if moving forward (D key or Right Arrow)
-            animator.SetBool("isMoving", horizontalInput > 0.01f);
-
-            // 2. Check if reversing backward (A key or Left Arrow)
-            animator.SetBool("isReversing", horizontalInput < -0.01f);
+            animator.SetBool(Param_IsOnFoot, false);
+            animator.SetBool(Param_IsMoving, horizontalInput > 0.01f);
+            animator.SetBool(Param_IsReversing, horizontalInput < -0.01f);
+            animator.SetBool(Param_IsRunning, false); // unused in bike mode
         }
 
-        if (Input.GetKeyDown(KeyCode.W) && jumpsRemaining > 0)
+        if (jumpPressed && jumpsRemaining > 0)
         {
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
             jumpsRemaining--;
+            if (animator != null)
+            {
+                animator.SetBool(Param_IsJumpingBike, true);
+                animator.SetBool(Param_IsJumpingFoot, false);
+            }
+        }
+    }
 
-            if (animator != null) animator.SetBool("isJumping", true);
+    private void HandleOnFoot(float horizontalInput, bool jumpPressed)
+    {
+        body.linearVelocity = new Vector2(horizontalInput * walkingSpeed, body.linearVelocity.y);
+
+        // Facing
+        if (spriteRenderer != null)
+        {
+            if (horizontalInput > 0.01f) spriteRenderer.flipX = false;
+            else if (horizontalInput < -0.01f) spriteRenderer.flipX = true;
         }
 
-        body.sharedMaterial = airMaterial;
+        if (animator != null)
+        {
+            animator.SetBool(Param_IsOnFoot, true);
+            animator.SetBool(Param_IsRunning, Mathf.Abs(horizontalInput) > 0.01f);
+            animator.SetBool(Param_IsMoving, false);
+            animator.SetBool(Param_IsReversing, false);
+        }
+
+        if (jumpPressed && jumpsRemaining > 0)
+        {
+            body.linearVelocity = new Vector2(body.linearVelocity.x, walkingJumpForce);
+            jumpsRemaining--;
+            if (animator != null)
+            {
+                animator.SetBool(Param_IsJumpingFoot, true);
+                animator.SetBool(Param_IsJumpingBike, false);
+            }
+        }
+    }
+
+    // Called by pothole/crash logic
+    public void FallOffBike()
+    {
+        currentState = PlayerState.OnFoot;
+        jumpsRemaining = maxJumps;
+        stunTimer = postCrashStunTime;
+
+        if (animator != null)
+        {
+            animator.SetBool(Param_IsOnFoot, true);
+            animator.SetBool(Param_IsMoving, false);
+            animator.SetBool(Param_IsReversing, false);
+            animator.SetBool(Param_IsJumpingBike, false);
+            // running/jumping-on-foot will be driven by input
+        }
+    }
+
+    // Called when re-mounting bike (e.g., animation event)
+    public void ReturnToBike()
+    {
+        currentState = PlayerState.Driving;
+        enabled = true;
+        jumpsRemaining = maxJumps;
+
+        if (animator == null) animator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
+
+        if (animator != null)
+        {
+            animator.SetBool(Param_IsOnFoot, false);
+            animator.SetBool(Param_IsRunning, false);
+            animator.SetBool(Param_IsJumpingFoot, false);
+            animator.SetTrigger(Param_GetOnBike);
+            Debug.Log("PlayerMove: Returning to bike state!");
+        }
     }
 
     public void TriggerRespawnShield()
@@ -120,9 +266,7 @@ public class PlayerMove : MonoBehaviour
         int taxiLayer = LayerMask.NameToLayer("Taxi");
 
         if (taxiLayer != -1)
-        {
             Physics2D.IgnoreLayerCollision(playerLayer, taxiLayer, true);
-        }
 
         float elapsed = 0f;
         while (elapsed < duration)
@@ -130,7 +274,7 @@ public class PlayerMove : MonoBehaviour
             if (spriteRenderer != null)
             {
                 Color c = spriteRenderer.color;
-                c.a = (c.a == 1f) ? 0.3f : 1f;
+                c.a = (Mathf.Approximately(c.a, 1f)) ? 0.3f : 1f;
                 spriteRenderer.color = c;
             }
 
@@ -146,43 +290,37 @@ public class PlayerMove : MonoBehaviour
         }
 
         if (taxiLayer != -1)
-        {
             Physics2D.IgnoreLayerCollision(playerLayer, taxiLayer, false);
-        }
 
         isInvincible = false;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (isInvincible && collision.gameObject.CompareTag("Taxi"))
-        {
-            return;
-        }
+        if (isInvincible && collision.gameObject.CompareTag("Taxi")) return;
 
         if (collision.gameObject.CompareTag("Ground"))
         {
             jumpsRemaining = maxJumps;
-
-            if (animator != null) animator.SetBool("isJumping", false);
+            if (animator != null)
+            {
+                animator.SetBool(Param_IsJumpingBike, false);
+                animator.SetBool(Param_IsJumpingFoot, false);
+            }
         }
-        body.sharedMaterial = null;
+
+        if (airMaterial != null)
+            body.sharedMaterial = null;
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isInvincible && other.gameObject.CompareTag("Taxi"))
-        {
-            return;
-        }
+        if (isInvincible && other.gameObject.CompareTag("Taxi")) return;
 
         if (other.gameObject.CompareTag("Coin"))
         {
             Destroy(other.gameObject);
-            if (cm != null)
-            {
-                cm.coinCount++;
-            }
+            if (cm != null) cm.coinCount++;
         }
     }
 }

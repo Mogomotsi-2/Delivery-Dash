@@ -1,43 +1,52 @@
 fileFormatVersion: 2
-guid: d59da3f38e4226e4c830aaa066580456
+guid: ac42c4ad03723804f8a388f3e31e8d34
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5906862392930858643
-    second: Anim_RunCycle 1_0
+      213: -8259017335343508791
+    second: Anim-JumpOffBike_0
   - first:
-      213: -8146880176522692640
-    second: Anim_RunCycle 1_1
+      213: -1879729261254974157
+    second: Anim-JumpOffBike_1
   - first:
-      213: 194658458636145124
-    second: Anim_RunCycle 1_2
+      213: 2205031605065541034
+    second: Anim-JumpOffBike_2
   - first:
-      213: -5541571990179860833
-    second: Anim_RunCycle 1_3
+      213: 4063794324522110375
+    second: Anim-JumpOffBike_3
   - first:
-      213: -3673290485604735529
-    second: Anim_RunCycle 1_4
+      213: 540852830188343076
+    second: Anim-JumpOffBike_4
   - first:
-      213: -5834944800703253797
-    second: Anim_RunCycle 1_5
+      213: 4168081577351430860
+    second: Anim-JumpOffBike_5
   - first:
-      213: 382043385647738710
-    second: Anim_RunCycle 1_6
+      213: -5102663090865016828
+    second: Anim-JumpOffBike_6
   - first:
-      213: 4621536619759641949
-    second: Anim_RunCycle 1_7
+      213: -1070326836042622036
+    second: Anim-JumpOffBike_7
   - first:
-      213: -4970008287974387322
-    second: Anim_RunCycle 1_8
+      213: 2053483090784071873
+    second: Anim-JumpOffBike_8
   - first:
-      213: -5819159382910153012
-    second: Anim_RunCycle 1_9
+      213: 5044135196526146506
+    second: Anim-JumpOffBike_9
   - first:
-      213: -3394630669889448335
-    second: Anim_RunCycle 1_10
+      213: -4621719827692143608
+    second: Anim-JumpOffBike_10
   - first:
-      213: -4032937751760772958
-    second: Anim_RunCycle 1_11
+      213: 5407994981668640061
+    second: Anim-JumpOffBike_11
+  - first:
+      213: -7682639169340462038
+    second: Anim-JumpOffBike_12
+  - first:
+      213: -2333976502499677425
+    second: Anim-JumpOffBike_13
+  - first:
+      213: 1897011307839839272
+    second: Anim-JumpOffBike_14
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -146,265 +155,287 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Anim_RunCycle 1_0
+      name: Anim-JumpOffBike_0
       rect:
         serializedVersion: 2
-        x: 63
-        y: 887
-        width: 610
-        height: 658
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 47
+        y: 1635
+        width: 430
+        height: 386
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 396f1cbec0469f150800000000000000
-      internalID: 5906862392930858643
+      spriteID: 9c29e0ddd73126d80800000000000000
+      internalID: -8259017335343508791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_1
+      name: Anim-JumpOffBike_1
       rect:
         serializedVersion: 2
-        x: 895
-        y: 831
-        width: 578
-        height: 658
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1647
+        y: 1635
+        width: 430
+        height: 410
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0e771bab4a770fe80800000000000000
-      internalID: -8146880176522692640
+      spriteID: 3356df4323cd9e5e0800000000000000
+      internalID: -1879729261254974157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_2
+      name: Anim-JumpOffBike_2
       rect:
         serializedVersion: 2
-        x: 1847
-        y: 839
-        width: 426
-        height: 618
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3247
+        y: 1635
+        width: 430
+        height: 466
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4e1588736d093b200800000000000000
-      internalID: 194658458636145124
+      spriteID: aa5e072ef88d99e10800000000000000
+      internalID: 2205031605065541034
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_3
+      name: Anim-JumpOffBike_3
       rect:
         serializedVersion: 2
-        x: 2711
-        y: 839
-        width: 362
-        height: 650
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f9e231ca2a16813b0800000000000000
-      internalID: -5541571990179860833
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Anim_RunCycle 1_4
-      rect:
-        serializedVersion: 2
-        x: 3335
-        y: 903
+        x: 4847
+        y: 1635
         width: 522
-        height: 634
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        height: 678
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7d525b8e3c9d50dc0800000000000000
-      internalID: -3673290485604735529
+      spriteID: 7ad8361486f756830800000000000000
+      internalID: 4063794324522110375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_5
+      name: Anim-JumpOffBike_4
       rect:
         serializedVersion: 2
-        x: 4071
-        y: 927
-        width: 594
-        height: 626
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 6447
+        y: 1630
+        width: 618
+        height: 767
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd2f11e5e9c160fa0800000000000000
-      internalID: -5834944800703253797
+      spriteID: cc2c1e47c1008d930800000000000000
+      internalID: 4168081577351430860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_6
+      name: Anim-JumpOffBike_5
       rect:
         serializedVersion: 2
-        x: 71
-        y: 111
-        width: 602
-        height: 626
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 45
+        y: 835
+        width: 728
+        height: 754
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 65f22526f6a4d4500800000000000000
-      internalID: 382043385647738710
+      spriteID: 4007e7434f2bf29b0800000000000000
+      internalID: -5102663090865016828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_7
+      name: Anim-JumpOffBike_7
       rect:
         serializedVersion: 2
-        x: 967
-        y: 79
-        width: 498
-        height: 618
+        x: 3605
+        y: 850
+        width: 728
+        height: 754
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d55ab39d11ff22040800000000000000
-      internalID: 4621536619759641949
+      spriteID: cab9c18d96f6521f0800000000000000
+      internalID: -1070326836042622036
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_8
+      name: Anim-JumpOffBike_8
       rect:
         serializedVersion: 2
-        x: 1847
-        y: 39
-        width: 426
-        height: 618
+        x: 5332
+        y: 850
+        width: 728
+        height: 754
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6811a885bcbf60bb0800000000000000
-      internalID: -4970008287974387322
+      spriteID: 1c0b472cdff6f7c10800000000000000
+      internalID: 2053483090784071873
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_9
+      name: Anim-JumpOffBike_9
       rect:
         serializedVersion: 2
-        x: 2727
-        y: 39
-        width: 346
-        height: 650
+        x: 7130
+        y: 834
+        width: 728
+        height: 754
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cce424a5f513e3fa0800000000000000
-      internalID: -5819159382910153012
+      spriteID: ac37cfb7c3e500640800000000000000
+      internalID: 5044135196526146506
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_10
+      name: Anim-JumpOffBike_10
       rect:
         serializedVersion: 2
-        x: 3383
-        y: 87
-        width: 482
-        height: 626
+        x: 750
+        y: 34
+        width: 728
+        height: 754
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 176d7992469d3e0d0800000000000000
-      internalID: -3394630669889448335
+      spriteID: 80cb70bbd4a5cdfb0800000000000000
+      internalID: -4621719827692143608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Anim_RunCycle 1_11
+      name: Anim-JumpOffBike_12
       rect:
         serializedVersion: 2
-        x: 4087
-        y: 135
-        width: 562
-        height: 602
+        x: 3941
+        y: 33
+        width: 728
+        height: 754
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a069017b702808c0800000000000000
-      internalID: -4032937751760772958
+      spriteID: a2ca5fd3168c16590800000000000000
+      internalID: -7682639169340462038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim-JumpOffBike_6
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 850
+        width: 728
+        height: 754
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efbb92c1581840d47bd3ed457502e82c
+      internalID: 540852830188343076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim-JumpOffBike_11
+      rect:
+        serializedVersion: 2
+        x: 2346
+        y: 33
+        width: 728
+        height: 754
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca102eea2fd4dbb46a0d921f4f05b5fb
+      internalID: 5407994981668640061
       vertices: []
       indices: 
       edges: []
@@ -413,7 +444,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fb2f07b0ab135b14dab2fd86d7235eb6
     internalID: 0
     vertices: []
     indices: 
@@ -423,18 +454,21 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Anim_RunCycle 1_0: 5906862392930858643
-      Anim_RunCycle 1_1: -8146880176522692640
-      Anim_RunCycle 1_10: -3394630669889448335
-      Anim_RunCycle 1_11: -4032937751760772958
-      Anim_RunCycle 1_2: 194658458636145124
-      Anim_RunCycle 1_3: -5541571990179860833
-      Anim_RunCycle 1_4: -3673290485604735529
-      Anim_RunCycle 1_5: -5834944800703253797
-      Anim_RunCycle 1_6: 382043385647738710
-      Anim_RunCycle 1_7: 4621536619759641949
-      Anim_RunCycle 1_8: -4970008287974387322
-      Anim_RunCycle 1_9: -5819159382910153012
+      Anim-JumpOffBike_0: -8259017335343508791
+      Anim-JumpOffBike_1: -1879729261254974157
+      Anim-JumpOffBike_10: -4621719827692143608
+      Anim-JumpOffBike_11: 5407994981668640061
+      Anim-JumpOffBike_12: -7682639169340462038
+      Anim-JumpOffBike_13: -2333976502499677425
+      Anim-JumpOffBike_14: 1897011307839839272
+      Anim-JumpOffBike_2: 2205031605065541034
+      Anim-JumpOffBike_3: 4063794324522110375
+      Anim-JumpOffBike_4: 4168081577351430860
+      Anim-JumpOffBike_5: -5102663090865016828
+      Anim-JumpOffBike_6: 540852830188343076
+      Anim-JumpOffBike_7: -1070326836042622036
+      Anim-JumpOffBike_8: 2053483090784071873
+      Anim-JumpOffBike_9: 5044135196526146506
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

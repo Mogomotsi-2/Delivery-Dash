@@ -7,68 +7,75 @@ public class SpeedBoost : MonoBehaviour
     [SerializeField] private float speedMultiplier = 1.5f;
     [SerializeField] private float boostDuration = 3f;
 
-   
-
     private bool isCollected = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!isCollected && other.CompareTag("Player"))
-        {
-            PlayerMove player = other.GetComponent<PlayerMove>();
-            if (player != null)
-            {
-                StartCoroutine(ApplyBoostRoutine(player));
-            }
-        }
+        if (isCollected) return;
+        if (!other.CompareTag("Player")) return;
+
+        PlayerMove player = other.GetComponent<PlayerMove>();
+        if (player == null) return;
+
+        // Optional: Only boost if currently driving
+        if (player.currentState != PlayerMove.PlayerState.Driving) return;
+
+        StartCoroutine(ApplyBoostRoutine(player));
     }
 
     private IEnumerator ApplyBoostRoutine(PlayerMove player)
     {
         isCollected = true;
 
-        // 1. Hide pickup object from the track layout instantly
-        GetComponent<Collider2D>().enabled = false;
-        if (transform.childCount > 0) transform.GetChild(0).gameObject.SetActive(false);
-        else if (GetComponent<SpriteRenderer>() != null) GetComponent<SpriteRenderer>().enabled = false;
+        // Hide/disable pickup immediately
+        Collider2D col = GetComponent<Collider2D>();
+        if (col) col.enabled = false;
 
-        // 2. Cache original states and components
-        float originalSpeed = player.speed;
+        if (transform.childCount > 0)
+        {
+            transform.GetChild(0).gameObject.SetActive(false);
+        }
+        else
+        {
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            if (sr) sr.enabled = false;
+        }
 
-        SpriteRenderer playerSprite = player.GetComponent<SpriteRenderer>();
-        Color originalColor = playerSprite != null ? playerSprite.color : Color.white;
+        if (player == null) yield break; // safety
 
-        // Grab the Animator component directly from Stanley's car object
-        Animator playerAnimator = player.GetComponent<Animator>();
+        // Cache original speeds
+        float originalBikeSpeed = player.BikeSpeed;
+        float originalWalkingSpeed = player.WalkingSpeed; // in case you decide to boost walking too
 
-        // 3. --- ACTIVATION: APPLY MATH AND FLIP ANIMATION TRIGGERS ---
-        player.speed *= speedMultiplier;
-        
+        Animator playerAnimator = player.GetComponent<Animator>() ?? player.GetComponentInChildren<Animator>();
+
+        // Apply boost
+        player.BikeSpeed = originalBikeSpeed * speedMultiplier;
+        // If you also want on-foot boosted, uncomment:
+        // player.WalkingSpeed = originalWalkingSpeed * speedMultiplier;
 
         if (playerAnimator != null)
-        {
-            // Tells the state machine grid to switch to your boost animation loop
             playerAnimator.SetBool("isBoosting", true);
-        }
 
-        Debug.Log("Speed boost activated! Animation parameter 'isBoosting' set to true.");
-
-        // 4. Wait for the duration of the nitro power
-        yield return new WaitForSeconds(boostDuration);
-
-        // 5. --- DEACTIVATION: RESTORE BASELINE DRIVING LOOPS ---
-        player.speed = originalSpeed;
-        if (playerSprite != null) playerSprite.color = originalColor;
-
-        if (playerAnimator != null)
+        float t = 0f;
+        while (t < boostDuration)
         {
-            // Drops back to default idle/driving logic parameters
-            playerAnimator.SetBool("isBoosting", false);
+            if (player == null) break; // player was destroyed or scene changed
+            t += Time.deltaTime;
+            yield return null;
         }
 
-        Debug.Log("Speed boost expired. Animation parameter 'isBoosting' set to false.");
+        // Restore
+        if (player != null)
+        {
+            player.BikeSpeed = originalBikeSpeed;
+            // If boosted walking too, restore here:
+            // player.WalkingSpeed = originalWalkingSpeed;
 
-        // 6. Clean up object allocation
+            if (playerAnimator != null)
+                playerAnimator.SetBool("isBoosting", false);
+        }
+
         Destroy(gameObject);
     }
 }

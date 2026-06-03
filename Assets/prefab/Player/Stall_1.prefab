@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4757803342625901104}
   - component: {fileID: 877482162955187985}
   - component: {fileID: 3545989759190060410}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 3368880699388766201}
   - component: {fileID: 2648551920935851098}
   - component: {fileID: 3151779688099788556}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: CheckpointUICanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -224,7 +224,7 @@ GameObject:
   - component: {fileID: 1429194407221788875}
   - component: {fileID: 8361468779326160552}
   - component: {fileID: 8579000437324875011}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335,7 +335,7 @@ GameObject:
   - component: {fileID: 2898203783309920206}
   - component: {fileID: 140857083990853528}
   - component: {fileID: 7848388850387132855}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: CHECKPOINT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -472,7 +472,7 @@ GameObject:
   - component: {fileID: 8341649508042824197}
   - component: {fileID: 4238346135912225779}
   - component: {fileID: 3632590168360783289}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -583,7 +583,7 @@ GameObject:
   - component: {fileID: 39494834613567674}
   - component: {fileID: 5936932483972927175}
   - component: {fileID: 8125613227733773215}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -695,9 +695,9 @@ GameObject:
   - component: {fileID: 9041124676064598348}
   - component: {fileID: 9042367325468267619}
   - component: {fileID: 7413069738192530411}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall_1
-  m_TagString: Untagged
+  m_TagString: Checkpoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -710,7 +710,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4313479138852950572}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 19.83, y: 0.3, z: -0.005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -812,7 +812,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -856,7 +856,7 @@ GameObject:
   - component: {fileID: 5541842152342341993}
   - component: {fileID: 2737368006327513318}
   - component: {fileID: 6659678622458808585}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall Shadow (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -966,7 +966,7 @@ GameObject:
   m_Component:
   - component: {fileID: 857360216931675791}
   - component: {fileID: 4530822838261191217}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stall fruits_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

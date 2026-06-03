@@ -276,14 +276,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d66302208d7391b468b98ef8d4d1fd58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
+  currentState: 0
   speed: 20
   backwardSpeedMultiplier: 0.2
   jumpForce: 20
+  walkingSpeed: 5
+  walkingJumpForce: 8
   gravityScale: 3.5
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   maxJumps: 1
   shieldDuration: 5
+  bikeResetTrigger: GetOnBike
+  postCrashStunTime: 0.25
+  airMaterial: {fileID: 0}
   cm: {fileID: 0}
 --- !u!114 &5676706675996959123
 MonoBehaviour:
