@@ -406,7 +406,7 @@ VideoPlayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410384388}
-  m_Enabled: 1
+  m_Enabled: 0
   m_VideoClip: {fileID: 32900000, guid: 321e5c7a3d3edc740928ee004a859695, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
@@ -652,6 +652,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerScript
   gameUI: {fileID: 0}
   completeLevelUI: {fileID: 0}
+  countdownText: {fileID: 0}
+  taxiSpawnerScript: {fileID: 0}
 --- !u!4 &1123412503
 Transform:
   m_ObjectHideFlags: 0
