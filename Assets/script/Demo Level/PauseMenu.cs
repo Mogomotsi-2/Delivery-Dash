@@ -69,7 +69,7 @@ public class PauseMenu : MonoBehaviour
 
     public void JHBCBD()
     {
-        SceneManager.LoadScene("Level 1JHB CBD");
+        SceneManager.LoadScene("Level 1 JHB CBD");
     }
 
     public void WARN1()
