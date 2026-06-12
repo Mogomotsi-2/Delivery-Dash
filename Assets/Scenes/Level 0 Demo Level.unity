@@ -9380,6 +9380,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 93467364492592512, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Text
+      value: " Did you know?\n- There is currently an oversupply of approximately
+        85,000 minibus taxis on the road in South Africa.\n- Homeless people make
+        up approximately 0.09% to 0.32% of South Africa\u2019s total population,
+        translating to about 55,719 explicitly counted individuals."
+      objectReference: {fileID: 0}
+    - target: {fileID: 93467364492592512, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_FontData.m_Alignment
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 900961343895512541, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -9403,6 +9414,22 @@ PrefabInstance:
     - target: {fileID: 994631969237524033, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296778924853647978, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 980.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296778924853647978, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296778924853647978, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 14.496
+      objectReference: {fileID: 0}
+    - target: {fileID: 1459463748386419262, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: WARN1
       objectReference: {fileID: 0}
     - target: {fileID: 2105762024876130563, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Color.b
@@ -9464,6 +9491,12 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 834726051}
+    - target: {fileID: 4711421354172394359, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Text
+      value: '- FACTS -
+
+        SOUTH AFRICA'
+      objectReference: {fileID: 0}
     - target: {fileID: 5046630352297834943, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: timeRemaining
       value: 30
@@ -9620,6 +9653,10 @@ PrefabInstance:
       propertyPath: m_FontData.m_FontSize
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 6612714584233681941, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 97.8
+      objectReference: {fileID: 0}
     - target: {fileID: 6659792423114768787, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: player
       value: 
@@ -9627,6 +9664,18 @@ PrefabInstance:
     - target: {fileID: 6915266438955770817, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6957696273427361341, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1997.4417
+      objectReference: {fileID: 0}
+    - target: {fileID: 6957696273427361341, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 802.9611
+      objectReference: {fileID: 0}
+    - target: {fileID: 6957696273427361341, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 7127379806687564633, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Color.b

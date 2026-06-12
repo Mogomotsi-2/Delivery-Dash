@@ -257,7 +257,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -190}
-  m_SizeDelta: {x: 1489.1506, y: 377.8532}
+  m_SizeDelta: {x: 1549.094, y: 377.8532}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &233595300
 MonoBehaviour:
@@ -294,7 +294,7 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: '- MAKE 4 DELIVERIES
 
-    - COMPLETE THE DELIVERIES IN 3 MINUTES'
+    - COMPLETE THE DELIVERIES IN 2 MINUTES'
 --- !u!222 &233595301
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -315,8 +315,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.90588236}
-  m_EffectDistance: {x: 5, y: -3}
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 10, y: -3}
   m_UseGraphicAlpha: 1
 --- !u!1 &242338202
 GameObject:
@@ -368,8 +368,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.90588236}
-  m_EffectDistance: {x: 5, y: -3}
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 10, y: -3}
   m_UseGraphicAlpha: 1
 --- !u!114 &242338205
 MonoBehaviour:
@@ -713,8 +713,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.90588236}
-  m_EffectDistance: {x: 5, y: -3}
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 10, y: -3}
   m_UseGraphicAlpha: 1
 --- !u!1 &1123412501
 GameObject:
@@ -1003,8 +1003,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.90588236}
-  m_EffectDistance: {x: 5, y: -3}
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 10, y: -3}
   m_UseGraphicAlpha: 1
 --- !u!1 &1947328705
 GameObject:

@@ -29799,6 +29799,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 93467364492592512, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Text
+      value: ' Did you know?
+
+        - Johannesburg is one of the world''s largest
+        cities not built on a river, lake, or coastline.
+
+        - Fun Fact : Johannesburg
+        has over 10 million trees!'
+      objectReference: {fileID: 0}
     - target: {fileID: 403800288628425119, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -29806,6 +29816,10 @@ PrefabInstance:
     - target: {fileID: 403800288628425119, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 900961343895512541, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2363963925966536640, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Name
@@ -29846,6 +29860,12 @@ PrefabInstance:
     - target: {fileID: 4202617351568427669, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4711421354172394359, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Text
+      value: '- FUN FACT -
+
+        JOHANNESBURG'
       objectReference: {fileID: 0}
     - target: {fileID: 4913704868315924596, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -29947,6 +29967,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8488348357400714177, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Text
+      value: JHB CLEARED!
+      objectReference: {fileID: 0}
     - target: {fileID: 8653016630747169783, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -29974,6 +29998,10 @@ PrefabInstance:
     - target: {fileID: 8980668165352837125, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 8983229855424224810, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -40901,7 +40929,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1246511043181429833, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2275504131605719569, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_LocalPosition.z

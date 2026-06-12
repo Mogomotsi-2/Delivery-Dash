@@ -286,7 +286,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   maxJumps: 1
-  shieldDuration: 5
+  shieldDuration: 7
   bikeResetTrigger: GetOnBike
   postCrashStunTime: 0.25
   airMaterial: {fileID: 0}

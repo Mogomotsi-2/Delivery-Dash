@@ -3982,6 +3982,10 @@ PrefabInstance:
       propertyPath: background
       value: 
       objectReference: {fileID: 8300000, guid: 28a4554ac0993184a90d20d0ab04a834, type: 3}
+    - target: {fileID: 5150492798429755477, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
+      propertyPath: targetVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6318976285576344376, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
       propertyPath: m_LocalPosition.x
       value: 30.75493
@@ -9360,7 +9364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1246511043181429833, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2812306236820674377, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16653,12 +16657,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 93467364492592512, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Text
+      value: " Did you know?\n- Union Buildings are located in Pretoria.\n- Pretoria
+        is South Africa\u2019s administrative capital!\n- Fun Fact : Pretoria is
+        famous for its sunny weather!"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1459463748386419262, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: WARN3
+      objectReference: {fileID: 0}
     - target: {fileID: 2363963925966536640, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_Name
       value: Overlay Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 2559823065580125011, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3268265781948833871, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4206389833918309020, guid: c725575c3a11db444b905c8878c484aa, type: 3}
@@ -16769,6 +16787,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1429949105}
+    - target: {fileID: 8934442579175589119, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8980668165352837125, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -16776,6 +16798,10 @@ PrefabInstance:
     - target: {fileID: 8980668165352837125, guid: c725575c3a11db444b905c8878c484aa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 8983229855424224810, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
