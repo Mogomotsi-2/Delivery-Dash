@@ -33709,7 +33709,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 4d2452e078b722340a2931730dbaf5a9, type: 3}
     - target: {fileID: 5150492798429755477, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
       propertyPath: targetVolume
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5150492798429755477, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
       propertyPath: fadeInDuration

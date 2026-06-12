@@ -10926,6 +10926,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Audio Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 5150492798429755477, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
+      propertyPath: background
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d89b4f26ec72b64793cfbd742810493, type: 3}
     - target: {fileID: 6318976285576344376, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
       propertyPath: m_LocalPosition.x
       value: 153.31448

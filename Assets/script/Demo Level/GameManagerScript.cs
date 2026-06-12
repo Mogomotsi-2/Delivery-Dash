@@ -217,7 +217,7 @@ public class GameManagerScript : MonoBehaviour
     public void mainMenu() { SceneManager.LoadScene("MainMenu"); }
     public void quit() { Debug.Log("Game Quit"); Application.Quit(); }
     public void playGame() { SceneManager.LoadScene("Instructions"); }
-    public void DemoPlay() { SceneManager.LoadScene("Demo Level"); }
+    public void DemoPlay() { SceneManager.LoadScene("Level 0 Demo Level"); }
 
     public void completeLevel()
     {
