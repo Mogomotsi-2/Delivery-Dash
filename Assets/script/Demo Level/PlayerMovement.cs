@@ -7,6 +7,8 @@ public class PlayerMove : MonoBehaviour
     // --- STATE MACHINE ---
     public enum PlayerState { Driving, OnFoot }
 
+    
+
     [Header("Player State")]
     public PlayerState currentState = PlayerState.Driving;
 
@@ -223,6 +225,8 @@ public class PlayerMove : MonoBehaviour
         currentState = PlayerState.OnFoot;
         jumpsRemaining = maxJumps;
         stunTimer = postCrashStunTime;
+
+       
 
         if (animator != null)
         {
