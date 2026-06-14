@@ -7,8 +7,6 @@ public class PlayerMove : MonoBehaviour
     // --- STATE MACHINE ---
     public enum PlayerState { Driving, OnFoot }
 
-    
-
     [Header("Player State")]
     public PlayerState currentState = PlayerState.Driving;
 
@@ -107,7 +105,6 @@ public class PlayerMove : MonoBehaviour
             animator.SetBool(Param_IsReversing, false);
             animator.SetBool(Param_IsRunning, false);
             animator.SetBool(Param_IsBoosting, false);
-            // isOnFoot is driven by state changes below
         }
     }
 
@@ -146,7 +143,7 @@ public class PlayerMove : MonoBehaviour
 
         // Input
         float horizontalInput = Input.GetAxis("Horizontal");
-        bool jumpPressed = Input.GetKeyDown(KeyCode.W); // or Input.GetButtonDown("Jump")
+        bool jumpPressed = Input.GetKeyDown(KeyCode.W);
 
         // State-specific movement
         if (currentState == PlayerState.Driving)
@@ -173,7 +170,7 @@ public class PlayerMove : MonoBehaviour
             animator.SetBool(Param_IsOnFoot, false);
             animator.SetBool(Param_IsMoving, horizontalInput > 0.01f);
             animator.SetBool(Param_IsReversing, horizontalInput < -0.01f);
-            animator.SetBool(Param_IsRunning, false); // unused in bike mode
+            animator.SetBool(Param_IsRunning, false);
         }
 
         if (jumpPressed && jumpsRemaining > 0)
@@ -226,24 +223,28 @@ public class PlayerMove : MonoBehaviour
         jumpsRemaining = maxJumps;
         stunTimer = postCrashStunTime;
 
-       
-
         if (animator != null)
         {
             animator.SetBool(Param_IsOnFoot, true);
             animator.SetBool(Param_IsMoving, false);
             animator.SetBool(Param_IsReversing, false);
             animator.SetBool(Param_IsJumpingBike, false);
-            // running/jumping-on-foot will be driven by input
         }
     }
 
-    // Called when re-mounting bike (e.g., animation event)
+    // Called when re-mounting bike (e.g., picking up bike icon)
     public void ReturnToBike()
     {
         currentState = PlayerState.Driving;
         enabled = true;
         jumpsRemaining = maxJumps;
+
+        // --- CONNECTED DETOUR: Reset Camera System layout offset back to normal ---
+        CameraMovement camScript = Camera.main.GetComponent<CameraMovement>();
+        if (camScript != null)
+        {
+            camScript.SetCrashOffset(0f);
+        }
 
         if (animator == null) animator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
 
@@ -253,7 +254,7 @@ public class PlayerMove : MonoBehaviour
             animator.SetBool(Param_IsRunning, false);
             animator.SetBool(Param_IsJumpingFoot, false);
             animator.SetTrigger(Param_GetOnBike);
-            Debug.Log("PlayerMove: Returning to bike state!");
+            Debug.Log("PlayerMove: Returning to bike state & resetting camera offset!");
         }
     }
 

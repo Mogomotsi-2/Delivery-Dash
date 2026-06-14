@@ -109,3 +109,6 @@ MonoBehaviour:
   lookAhead: 40
   cameraSpeed: 1.5
   lookUp: 3.5
+  offsetX: 0
+  offsetY: 0
+  transitionSpeed: 1
