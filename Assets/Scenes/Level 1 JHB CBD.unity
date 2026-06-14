@@ -11111,17 +11111,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &382723744 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2604709075869906433, guid: 2b532caef6c3c6344ae4d83512233f76, type: 3}
-  m_PrefabInstance: {fileID: 1708161124}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3c6d7f9e5c357f44999f59a54bec44e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
 --- !u!1001 &382742605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41460,10 +41449,6 @@ PrefabInstance:
       value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
-      propertyPath: cameraMovement
-      value: 
-      objectReference: {fileID: 382723744}
-    - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: spriteRenderer
       value: 
       objectReference: {fileID: 1958468588}
@@ -41598,10 +41583,6 @@ PrefabInstance:
     - target: {fileID: 7325826766803070260, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_SortingOrder
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7503111323245918604, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7503111323245918604, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_TagString
@@ -46594,10 +46575,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1958468587}
-    - target: {fileID: 2604709075869906433, guid: 2b532caef6c3c6344ae4d83512233f76, type: 3}
-      propertyPath: offsetX
-      value: -7
-      objectReference: {fileID: 0}
     - target: {fileID: 2604709075869906433, guid: 2b532caef6c3c6344ae4d83512233f76, type: 3}
       propertyPath: maxSpeed
       value: 10
