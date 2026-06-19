@@ -105,10 +105,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3c6d7f9e5c357f44999f59a54bec44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
-  player: {fileID: 0}
-  lookAhead: 40
-  cameraSpeed: 1.5
-  lookUp: 3.5
-  offsetX: 0
-  offsetY: 0
-  transitionSpeed: 1
+  target: {fileID: 0}
+  yOffset: 6.95
+  followSpeed: 5
+  baseOrthographicSize: 8
+  maxOrthographicSize: 10
+  startZoomHeight: 10
+  maxZoomHeight: 15
+  zoomSpeed: 3

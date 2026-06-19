@@ -5,7 +5,7 @@ using System.Collections;
 public class PlayerMove : MonoBehaviour
 {
     // --- STATE MACHINE ---
-    public enum PlayerState { Driving, OnFoot }
+    public enum PlayerState { Driving, OnFoot, Dead }
 
     [Header("Player State")]
     public PlayerState currentState = PlayerState.Driving;
@@ -40,6 +40,10 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float postCrashStunTime = 0.25f; // brief lockout so the transition reads
     private float stunTimer = 0f;
 
+    [Header("Displacement Settings")]
+    [Tooltip("How far down on the Y axis the player moves when crashing forward.")]
+    [SerializeField] private float forwardCrashYOffset = -0.2f;
+
     [Header("Physics Materials (Optional)")]
     [SerializeField] private PhysicsMaterial2D airMaterial; // assign only if you really need mid-air friction
 
@@ -68,6 +72,7 @@ public class PlayerMove : MonoBehaviour
     private static readonly int Param_IsJumpingFoot = Animator.StringToHash("isJumpingOnFoot");// on-foot jump flag
     private static readonly int Param_IsBoosting = Animator.StringToHash("isBoosting");     // optional
     private static readonly int Param_GetOnBike = Animator.StringToHash("GetOnBike");      // trigger
+    private static readonly int Param_Death = Animator.StringToHash("Death");              // trigger
 
     private void Awake()
     {
@@ -110,6 +115,8 @@ public class PlayerMove : MonoBehaviour
 
     private void Update()
     {
+        if (currentState == PlayerState.Dead) return;
+
         // Countdown gate: freeze horizontal movement during pre-game countdown
         if (GameManagerScript.instance != null && GameManagerScript.instance.IsCountdownActive)
         {
@@ -150,7 +157,7 @@ public class PlayerMove : MonoBehaviour
         {
             HandleDriving(horizontalInput, jumpPressed);
         }
-        else
+        else if (currentState == PlayerState.OnFoot)
         {
             HandleOnFoot(horizontalInput, jumpPressed);
         }
@@ -219,6 +226,8 @@ public class PlayerMove : MonoBehaviour
     // Called by pothole/crash logic
     public void FallOffBike()
     {
+        if (currentState == PlayerState.Dead) return;
+
         currentState = PlayerState.OnFoot;
         jumpsRemaining = maxJumps;
         stunTimer = postCrashStunTime;
@@ -232,14 +241,15 @@ public class PlayerMove : MonoBehaviour
         }
     }
 
-    // Called when re-mounting bike (e.g., picking up bike icon)
+    // Called when re-mounting bike
     public void ReturnToBike()
     {
+        if (currentState == PlayerState.Dead) return;
+
         currentState = PlayerState.Driving;
         enabled = true;
         jumpsRemaining = maxJumps;
 
-        // --- CONNECTED DETOUR: Reset Camera System layout offset back to normal ---
         CameraMovement camScript = Camera.main.GetComponent<CameraMovement>();
         if (camScript != null)
         {
@@ -254,7 +264,44 @@ public class PlayerMove : MonoBehaviour
             animator.SetBool(Param_IsRunning, false);
             animator.SetBool(Param_IsJumpingFoot, false);
             animator.SetTrigger(Param_GetOnBike);
-            Debug.Log("PlayerMove: Returning to bike state & resetting camera offset!");
+        }
+    }
+
+    // KILLS THE PLAYER AND ENGAGES ANIMATION
+    public void Die(GameObject deathScreenUI)
+    {
+        if (currentState == PlayerState.Dead) return;
+        currentState = PlayerState.Dead;
+
+        // Freeze mechanics and anchor physical position
+        if (body != null)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            body.simulated = false; // Turn off physics updates so they freeze instantly
+        }
+
+        // Apply the standalone crash offset to the main transform
+        Vector3 crashedPosition = transform.position;
+        crashedPosition.y += forwardCrashYOffset;
+        transform.position = crashedPosition;
+
+        // Trigger your layout death clip parameter
+        if (animator != null)
+        {
+            animator.SetTrigger(Param_Death);
+        }
+
+        // Wait 2 seconds for the death sprite tracking to look awesome before overlaying UI canvas
+        StartCoroutine(ShowDeathScreenDelay(deathScreenUI, 2f));
+    }
+
+    private IEnumerator ShowDeathScreenDelay(GameObject uiMenu, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (uiMenu != null)
+        {
+            uiMenu.SetActive(true);
         }
     }
 
@@ -302,6 +349,7 @@ public class PlayerMove : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (currentState == PlayerState.Dead) return;
         if (isInvincible && collision.gameObject.CompareTag("Taxi")) return;
 
         if (collision.gameObject.CompareTag("Ground"))
@@ -320,6 +368,7 @@ public class PlayerMove : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (currentState == PlayerState.Dead) return;
         if (isInvincible && other.gameObject.CompareTag("Taxi")) return;
 
         if (other.gameObject.CompareTag("Coin"))

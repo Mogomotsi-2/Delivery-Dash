@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 219378616591327019}
   - component: {fileID: 8428873928284144407}
   - component: {fileID: 3759004937936133840}
+  - component: {fileID: 5739789339874991332}
   m_Layer: 6
   m_Name: Taxi01_0
   m_TagString: Taxi
@@ -183,6 +184,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerTag: Player
+  deathDelay: 2
+  roofBounceForce: 5
   collisionSound: {fileID: 8300000, guid: 1db4c7f8fd0e4e2468333e743cf353be, type: 3}
 --- !u!114 &8428873928284144407
 MonoBehaviour:
@@ -227,6 +230,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5739789339874991332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669775322653502685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d56f17fedf06784b8463468d104f03d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  deathScreenUI: {fileID: 2210344189555188882, guid: 801eeeb7a5214c648a64358162e20cc8, type: 3}
+  playerTag: Player
+  roofBounceForce: 5
+  bounceHeightThreshold: 0.2
 --- !u!1 &4259773797036214669
 GameObject:
   m_ObjectHideFlags: 0

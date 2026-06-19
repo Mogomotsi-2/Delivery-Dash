@@ -8010,40 +8010,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6915266438955770817, guid: c725575c3a11db444b905c8878c484aa, type: 3}
   m_PrefabInstance: {fileID: 2136332076054692074}
   m_PrefabAsset: {fileID: 0}
---- !u!328 &1656608336
-VideoPlayer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1656608332}
-  m_Enabled: 1
-  m_VideoClip: {fileID: 0}
-  m_TargetCameraAlpha: 1
-  m_TargetCamera3DLayout: 0
-  m_TargetCamera: {fileID: 519420031}
-  m_TargetTexture: {fileID: 0}
-  m_TimeReference: 0
-  m_TargetMaterialRenderer: {fileID: 0}
-  m_TargetMaterialProperty: <noninit>
-  m_RenderMode: 1
-  m_AspectRatio: 5
-  m_DataSource: 0
-  m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
-  m_TargetAudioSources: []
-  m_DirectAudioVolumes: []
-  m_Url: 
-  m_EnabledAudioTracks: 
-  m_DirectAudioMutes: 
-  m_ControlledAudioTrackCount: 0
-  m_PlayOnAwake: 1
-  m_SkipOnDrop: 1
-  m_Looping: 1
-  m_WaitForFirstFrame: 1
-  m_FrameReadyEventEnabled: 0
-  m_VideoShaders: []
 --- !u!1 &1706618622
 GameObject:
   m_ObjectHideFlags: 0
@@ -9749,14 +9715,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8934442579175589119, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6915266438955770817, guid: c725575c3a11db444b905c8878c484aa, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1656608336}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c725575c3a11db444b905c8878c484aa, type: 3}
 --- !u!1001 &6608471674237758553
 PrefabInstance:
@@ -9770,6 +9732,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Audio Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 5150492798429755477, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
+      propertyPath: background
+      value: 
+      objectReference: {fileID: 8300000, guid: 4d2452e078b722340a2931730dbaf5a9, type: 3}
     - target: {fileID: 6318976285576344376, guid: 67c9fbc4b2d6ad74d83e45bb33977015, type: 3}
       propertyPath: m_LocalPosition.x
       value: 933.94586
