@@ -8,68 +8,76 @@ public class Checkpoint : MonoBehaviour
     [SerializeField] private GameObject effectVisualObject;
     [SerializeField] private Animator checkpointAnimator;
 
-
-
     [Header("Popup Indicator Text Settings")]
-
     [SerializeField] private GameObject popupTextObject;
     [SerializeField] private float displayDuration = 2f;
+
     private bool isActivated = false;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Check to ensure it only fires once and only for the player  
-        if (!isActivated && other.CompareTag("Player"))
+        // FIX: Also check the root of the collider's hierarchy.
+        // If the player has child colliders (wheels, body parts etc.), 'other' will
+        // be the child object which isn't tagged "Player" — only the root is.
+        // other.transform.root.CompareTag catches those child colliders.
+        bool isPlayer = other.CompareTag("Player") || other.transform.root.CompareTag("Player");
+
+        if (!isActivated && isPlayer)
         {
             isActivated = true;
+
             Timer levelTimer = Object.FindFirstObjectByType<Timer>();
             float timeToSave = 60.0f;
             if (levelTimer != null)
             {
                 timeToSave = levelTimer.timeRemaining;
             }
+
             if (GameManagerScript.instance != null)
             {
                 GameManagerScript.instance.UpdateCheckpoint(transform.position, timeToSave);
-                Debug.Log($"Checkpoint Registered! Position: {transform.position}");
+                Debug.Log($"[Checkpoint] Registered! Position: {transform.position}, Time saved: {timeToSave}");
             }
-            // Trigger animations and the floating text popup  
+            else
+            {
+                Debug.LogError("[Checkpoint] GameManagerScript.instance is null — checkpoint could not be saved!");
+            }
+
             TriggerCheckpointFeedback();
-            // Disable the collider so it doesn't interfere with physics layout anymore  
+
+            // Disable the collider so it doesn't fire again
             Collider2D col = GetComponent<Collider2D>();
             if (col != null) col.enabled = false;
         }
     }
+
     private void TriggerCheckpointFeedback()
     {
         if (effectVisualObject != null)
-        {
             effectVisualObject.SetActive(true);
-        }
+
         if (checkpointAnimator != null)
-        {
             checkpointAnimator.SetTrigger("Activate");
-        }
-        // Run the popup routine if an object is assigned  
+
         if (popupTextObject != null)
-        {
             StartCoroutine(ShowPopupText());
-        }
     }
+
     private IEnumerator ShowPopupText()
     {
         popupTextObject.SetActive(true);
-        // Make it float upwards slightly over time  
+
         float elapsed = 0f;
         Vector3 startPos = popupTextObject.transform.position;
+
         while (elapsed < displayDuration)
         {
-            // Gently nudge the text upward on the Y axis  
             popupTextObject.transform.position += new Vector3(0f, 1f * Time.deltaTime, 0f);
             elapsed += Time.deltaTime;
             yield return null;
         }
+
         popupTextObject.SetActive(false);
-        // Reset position back for layout stability  
         popupTextObject.transform.position = startPos;
     }
 }

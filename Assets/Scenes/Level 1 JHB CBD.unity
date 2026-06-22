@@ -22702,7 +22702,7 @@ MonoBehaviour:
   gameUI: {fileID: 768078090}
   completeLevelUI: {fileID: 1092547775}
   countdownText: {fileID: 36462736}
-  taxiSpawnerScript: {fileID: 0}
+  taxiSpawnerScript: {fileID: 1734422536}
 --- !u!114 &821412065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41470,6 +41470,10 @@ PrefabInstance:
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+      propertyPath: currentState
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: gravityScale
       value: 3.5
       objectReference: {fileID: 0}
@@ -47651,6 +47655,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1479067353101217658, guid: 50855234a3b512d4c90c83833e7bc227, type: 3}
   m_PrefabInstance: {fileID: 1220334388}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1734422536 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8682965142356654301, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+  m_PrefabInstance: {fileID: 1494977695}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe7a3d13dbc697f49883b8ed7e94ba37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaxiSpawner
 --- !u!1 &1749553448
 GameObject:
   m_ObjectHideFlags: 0

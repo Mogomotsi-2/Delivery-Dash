@@ -12,33 +12,44 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collisionInfo.collider.CompareTag("Taxi"))
         {
-            // Check if the player has an active shield right now
+            // 1. Don't process collisions if the player is already dead
+            if (movement != null && movement.currentState == PlayerMove.PlayerState.Dead) return;
+
+            // 2. Also respect the invincibility flag on PlayerMove (set during respawn shield)
+            if (movement != null && movement.isInvincible)
+            {
+                return;
+            }
+
+            // 3. --- CRITICAL SHIELD INTERCEPT ---
+            // Check if the player has an active manual inventory shield item right now
             PlayerShield shield = GetComponent<PlayerShield>();
             if (shield != null && shield.isShieldActive)
             {
-                return;
+                Debug.Log("PlayerCollision: Shield is active! Safely bypassing all death logic.");
+                return; // EXIT EARLY! Do not turn off movement, do not call game over!
             }
 
-            // --- NEW: INTERCEPT ROOF BOUNCE PREVENTING INSTANT DEATH ---
+            // 4. --- INTERCEPT ROOF BOUNCE PREVENTING INSTANT DEATH ---
             float playerHeight = transform.position.y;
             float taxiHeight = collisionInfo.transform.position.y;
 
-            // If the player is high enough to bounce, do nothing here! 
-            // Let TaxiObstacle/TaxiColision handle the upward launch safely.
             if (playerHeight > taxiHeight + bounceHeightThreshold)
             {
                 Debug.Log("PlayerCollision: Player is on top of the roof. Allowing taxi script to handle bounce!");
-                return;
+                return; // EXIT EARLY! Let the taxi script handle the bounce safely.
             }
 
-            // --- DEFAULT SIDE CRASH LOGIC ---
-            // If they weren't high enough to bounce, then they crashed into the side
+            // 5. --- DEFAULT SIDE CRASH LOGIC ---
+            // This code ONLY runs if the player had no shield, wasn't invincible, and didn't hit the roof!
+            Debug.Log("PlayerCollision: Fatal side crash detected! Disabling controls...");
+
             if (movement != null)
             {
                 movement.enabled = false;
             }
 
-            // Find the collision handler to trigger game over
+            // Find the collision handler to trigger game over sequence
             TaxiColision taxiScript = collisionInfo.gameObject.GetComponent<TaxiColision>();
 
             if (taxiScript != null)

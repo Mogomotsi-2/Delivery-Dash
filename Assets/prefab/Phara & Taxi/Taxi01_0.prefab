@@ -186,6 +186,8 @@ MonoBehaviour:
   playerTag: Player
   deathDelay: 2
   roofBounceForce: 5
+  shakeDuration: 0.4
+  shakeMagnitude: 0.35
   collisionSound: {fileID: 8300000, guid: 1db4c7f8fd0e4e2468333e743cf353be, type: 3}
 --- !u!114 &8428873928284144407
 MonoBehaviour:
@@ -203,7 +205,7 @@ MonoBehaviour:
   stopDuration: 7.64
   minDriveTime: 3.16
   maxDriveTime: 14.11
-  hornSound: {fileID: 8300000, guid: bb409dcc77ef7654b9b3467243f63a5c, type: 3}
+  hornSound: {fileID: 8300000, guid: c792c6d0fd75f2f4895fddbc2e44f551, type: 3}
   honkDistance: 20
   honkCooldown: 10
   hornVolume: 0.5

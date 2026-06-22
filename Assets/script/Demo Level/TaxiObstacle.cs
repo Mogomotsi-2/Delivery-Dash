@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class TaxiObstacle : MonoBehaviour
 {
@@ -24,23 +24,41 @@ public class TaxiObstacle : MonoBehaviour
 
             if (playerScript != null)
             {
-                // If the player is invincible (has a global blinking respawn shield), ignore the hit completely
+                // Ignore if invincible
                 if (playerScript.isInvincible) return;
 
-                // --- NEW: Check if the player has an active manual inventory item shield ---
+                // --- SHIELD LOGIC ---
                 PlayerShield shield = collision.gameObject.GetComponent<PlayerShield>();
                 if (shield != null && shield.isShieldActive)
                 {
-                    // Shield is active! Destroy/Bounce the taxi instead of dying
-                    Destroy(gameObject);
-                    return;
+                    float playerHeight = collision.transform.position.y;
+                    float taxiHeight = transform.position.y;
+
+                    // Roof bounce → keep shield and taxi intact
+                    if (playerHeight > taxiHeight + bounceHeightThreshold)
+                    {
+                        Debug.Log("TaxiObstacle: Shield active but roof bounce detected. Keeping shield and taxi intact.");
+                        // Bounce logic continues below
+                    }
+                    else
+                    {
+                        // Side collision → shield breaks, taxi destroyed
+                        Debug.Log("TaxiObstacle: Shield absorbed side impact! Removing shield and taxi.");
+
+                        // FIX: Give player a tiny temporary invincibility window so next frames don't re-kill them while this object destroys!
+                        playerScript.TriggerRespawnShield();
+
+                        shield.DeactivateShieldEarly();
+                        Destroy(gameObject);
+                        return; // stop here, do NOT disable player or call Die()
+                    }
                 }
 
                 // --- FOOLPROOF HEIGHT CHECK ---
-                float playerHeight = collision.transform.position.y;
-                float taxiHeight = transform.position.y;
+                float playerHeightCheck = collision.transform.position.y;
+                float taxiHeightCheck = transform.position.y;
 
-                if (playerHeight > taxiHeight + bounceHeightThreshold)
+                if (playerHeightCheck > taxiHeightCheck + bounceHeightThreshold)
                 {
                     Rigidbody2D playerRb = collision.gameObject.GetComponent<Rigidbody2D>();
                     if (playerRb != null)
@@ -53,16 +71,16 @@ public class TaxiObstacle : MonoBehaviour
                             playerAnim.SetBool("isJumping", true);
                         }
                     }
-                    Debug.Log("Taxi: Player landed safely on top! BOUNCE!");
+                    Debug.Log("TaxiObstacle: Player landed safely on top! BOUNCE!");
                     return;
                 }
 
-                // --- DEFAULT SIDE CRASH LOGIC ---
+                // --- DEFAULT SIDE CRASH LOGIC (only if shield was not active) ---
                 Vector2 hitNormal = collision.contacts[0].normal;
                 if (hitNormal.x > 0.5f)
                 {
-                    Debug.Log("Taxi: Player struck the LEFT side panel! Initiating death sequence...");
-                    playerScript.Die(deathScreenUI);
+                    Debug.Log("TaxiObstacle: Player struck the LEFT side panel! Initiating death sequence...");
+                    playerScript.Die(deathScreenUI); // Death animation only plays if shield was NOT active
                 }
             }
         }

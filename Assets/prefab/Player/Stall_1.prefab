@@ -693,8 +693,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5150143436082955070}
   - component: {fileID: 9041124676064598348}
-  - component: {fileID: 9042367325468267619}
   - component: {fileID: 7413069738192530411}
+  - component: {fileID: 9042367325468267619}
   m_Layer: 11
   m_Name: Stall_1
   m_TagString: Checkpoint
@@ -783,22 +783,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &9042367325468267619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4313479138852950572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ed4518b49a82da4b908b23d1345c8d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
-  effectVisualObject: {fileID: 7966523236332112675}
-  checkpointAnimator: {fileID: 0}
-  popupTextObject: {fileID: 2728408348110765813}
-  displayDuration: 3
 --- !u!61 &7413069738192530411
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -815,7 +799,7 @@ BoxCollider2D:
     m_Bits: 1024
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -845,6 +829,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 5.2162933, y: 8.508977}
   m_EdgeRadius: 0
+--- !u!114 &9042367325468267619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4313479138852950572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ed4518b49a82da4b908b23d1345c8d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
+  effectVisualObject: {fileID: 7966523236332112675}
+  checkpointAnimator: {fileID: 0}
+  popupTextObject: {fileID: 2728408348110765813}
+  displayDuration: 3
 --- !u!1 &7094184115554254461
 GameObject:
   m_ObjectHideFlags: 0

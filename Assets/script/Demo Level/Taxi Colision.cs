@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
@@ -45,92 +45,33 @@ public class TaxiColision : MonoBehaviour
             PlayerShield shield = collision.gameObject.GetComponent<PlayerShield>();
             if (shield != null && shield.isShieldActive)
             {
-                Debug.Log("TaxiColision: Shield absorbed the vehicle hit! Deactivating shield early.");
+                float playerHeight = collision.transform.position.y;
+                float taxiHeight = transform.position.y;
+                float bounceHeightThreshold = 0.2f;
 
-                // Break/Pop the shield bubble visually and functionally
-                shield.DeactivateShieldEarly();
-
-                // Destroy the obstacle safely
-                HandleShieldBounce();
-                return;
-            }
-
-            // --- CRITICAL FIX: IF PLAYER IS ON FOOT, THEY CANNOT ROOF-BOUNCE, THEY DIE IMMEDIATELY ---
-            if (playerMove != null && playerMove.currentState == PlayerMove.PlayerState.OnFoot)
-            {
-                Debug.Log("TaxiColision: Player was hit while on foot! Initiating death sequence...");
-                if (!isCollided)
+                if (playerHeight <= taxiHeight + bounceHeightThreshold)
                 {
-                    StartCoroutine(DelayedDeathSequence(collision.gameObject));
-                }
-                return;
-            }
+                    Debug.Log("TaxiCollision: Shield popped! Safeguarding player controls and deleting taxi.");
 
-            // --- CHECK FOR TOP ROOF LANDING (Only applies if driving bike) ---
-            float playerHeight = collision.transform.position.y;
-            float taxiHeight = transform.position.y;
-
-            if (playerHeight > taxiHeight + 0.2f)
-            {
-                Rigidbody2D playerRb = collision.gameObject.GetComponent<Rigidbody2D>();
-                if (playerRb != null)
-                {
-                    playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, roofBounceForce);
-
-                    Animator playerAnim = collision.gameObject.GetComponent<Animator>();
-                    if (playerAnim != null)
+                    // FIX: Give player temporary invincibility window so next frames don't kill them while this destroys!
+                    if (playerMove != null)
                     {
-                        playerAnim.SetBool("isJumping", true);
+                        playerMove.TriggerRespawnShield();
                     }
-                }
-                Debug.Log("TaxiColision: Safe roof bounce triggered!");
-                return;
-            }
 
-            // --- SIDE COLLISION CHECK ---
-            Vector2 hitNormal = collision.contacts[0].normal;
-
-            // hitNormal.x > 0.5f means something struck the LEFT face of the taxi
-            if (hitNormal.x > 0.5f)
-            {
-                if (!isCollided)
-                {
-                    StartCoroutine(DelayedDeathSequence(collision.gameObject));
+                    shield.DeactivateShieldEarly();
+                    Destroy(gameObject);
+                    return; // EXIT EARLY! Do not activate death animation or trigger game over.
                 }
             }
-            else
-            {
-                // Instant game over fallback if hit from below/right
-                TriggerGameOver();
-            }
+
+            // --- DEFAULT DETAILED COLLISION TRACKING SYSTEM ---
+            StartCoroutine(DelayedDeathSequence(playerMove));
         }
     }
 
-    private IEnumerator DelayedDeathSequence(GameObject player)
+    private IEnumerator DelayedDeathSequence(PlayerMove playerMove)
     {
-        isCollided = true;
-
-        // --- NEW: Trigger screen shake immediately on impact ---
-        CameraMovement camScript = Camera.main.GetComponent<CameraMovement>();
-        if (camScript != null)
-        {
-            camScript.TriggerScreenShake(shakeDuration, shakeMagnitude);
-        }
-
-        if (audioManager != null && collisionSound != null)
-        {
-            audioManager.PlaySFX(collisionSound);
-        }
-
-        Rigidbody2D taxiRb = GetComponent<Rigidbody2D>();
-        if (taxiRb != null)
-        {
-            taxiRb.linearVelocity = Vector2.zero;
-            taxiRb.angularVelocity = 0f;
-            taxiRb.simulated = false;
-        }
-
-        PlayerMove playerMove = player.GetComponent<PlayerMove>();
         if (playerMove != null)
         {
             playerMove.Die(null);
@@ -147,18 +88,12 @@ public class TaxiColision : MonoBehaviour
         Cursor.visible = true;
     }
 
-    private void HandleShieldBounce()
-    {
-        Destroy(gameObject);
-    }
-
     public void TriggerGameOver()
     {
         if (!isCollided)
         {
             isCollided = true;
 
-            // --- NEW: Trigger screen shake immediately on impact ---
             CameraMovement camScript = Camera.main.GetComponent<CameraMovement>();
             if (camScript != null)
             {
@@ -199,11 +134,5 @@ public class TaxiColision : MonoBehaviour
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
-    }
-
-    public void QuitToMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
     }
 }
