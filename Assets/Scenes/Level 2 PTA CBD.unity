@@ -9338,6 +9338,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 371861055248896715, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+      propertyPath: boostCountText
+      value: 
+      objectReference: {fileID: 1411682798}
     - target: {fileID: 736532930398453843, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: cm
       value: 
@@ -9374,6 +9378,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 4655156750468512701, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+      propertyPath: shieldItemTag
+      value: Shield
+      objectReference: {fileID: 0}
+    - target: {fileID: 4655156750468512701, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
+      propertyPath: shieldCountText
+      value: 
+      objectReference: {fileID: 1182915746}
     - target: {fileID: 4858693988725393039, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.63
@@ -9441,10 +9453,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7121928598264702911, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2017167310}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
 --- !u!95 &400794169 stripped
 Animator:
@@ -9454,11 +9463,6 @@ Animator:
 --- !u!212 &400794170 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 7325826766803070260, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
-  m_PrefabInstance: {fileID: 400794168}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &400794171 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6553734453702608450, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
   m_PrefabInstance: {fileID: 400794168}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &405529695
@@ -30043,6 +30047,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1182915746 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5903732385691193333, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+  m_PrefabInstance: {fileID: 674372350}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &1183047654
 GameObject:
   m_ObjectHideFlags: 0
@@ -35923,6 +35938,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3350353122589438597, guid: 2b7929bff2751a747a967743b997a0ee, type: 3}
   m_PrefabInstance: {fileID: 1406704909}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1411682798 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3410821959076530175, guid: c725575c3a11db444b905c8878c484aa, type: 3}
+  m_PrefabInstance: {fileID: 674372350}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &1414369435
 GameObject:
   m_ObjectHideFlags: 0
@@ -50084,26 +50110,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 453619068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2017167309 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7121928598264702911, guid: f122d366034d7b944a57239bdc070dbe, type: 3}
-  m_PrefabInstance: {fileID: 400794168}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2017167310
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2017167309}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f6b3dee4f4ea554987d04e1a3fa4266, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  isShieldActive: 0
-  defaultDuration: 5
-  shieldVisual: {fileID: 400794171}
 --- !u!1 &2027500972
 GameObject:
   m_ObjectHideFlags: 0

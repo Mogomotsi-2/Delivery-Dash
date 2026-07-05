@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3687616934203445923}
   m_Layer: 0
   m_Name: Shield Pick Up
-  m_TagString: Untagged
+  m_TagString: Shield
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,7 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ed5a9fdd6c9c634e992a2904de47c87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  duration: 5
   playerTag: Player
 --- !u!58 &3687616934203445923
 CircleCollider2D:

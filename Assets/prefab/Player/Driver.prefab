@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 5676706675996959123}
   - component: {fileID: 8904259761402153898}
   - component: {fileID: 3823626365277959051}
+  - component: {fileID: 371861055248896715}
   m_Layer: 0
   m_Name: Driver
   m_TagString: Player
@@ -252,6 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShieldInventory
   maxShieldStacks: 2
   shieldCountText: {fileID: 0}
+  shieldItemTag: Shield
 --- !u!50 &3261812842212339758
 Rigidbody2D:
   serializedVersion: 5
@@ -363,6 +365,22 @@ MonoBehaviour:
   shieldIcons: []
   filledShieldSprite: {fileID: 0}
   emptyShieldSprite: {fileID: 0}
+--- !u!114 &371861055248896715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7121928598264702911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93f2569bd56c21e45a237ca22f68762d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  maxBoostStacks: 2
+  speedMultiplier: 1.5
+  boostDuration: 5
+  boostCountText: {fileID: 0}
 --- !u!1001 &2035103558017676962
 PrefabInstance:
   m_ObjectHideFlags: 0

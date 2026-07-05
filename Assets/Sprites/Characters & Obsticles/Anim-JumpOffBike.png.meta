@@ -290,10 +290,10 @@ TextureImporter:
       name: Anim-JumpOffBike_7
       rect:
         serializedVersion: 2
-        x: 3605
-        y: 850
-        width: 728
-        height: 754
+        x: 3700
+        y: 1138
+        width: 730
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -312,10 +312,10 @@ TextureImporter:
       name: Anim-JumpOffBike_8
       rect:
         serializedVersion: 2
-        x: 5332
-        y: 850
-        width: 728
-        height: 754
+        x: 5340
+        y: 1009
+        width: 730
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -334,10 +334,10 @@ TextureImporter:
       name: Anim-JumpOffBike_9
       rect:
         serializedVersion: 2
-        x: 7130
+        x: 7157
         y: 834
-        width: 728
-        height: 754
+        width: 619
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -356,10 +356,10 @@ TextureImporter:
       name: Anim-JumpOffBike_10
       rect:
         serializedVersion: 2
-        x: 750
+        x: 745
         y: 34
         width: 728
-        height: 754
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -378,10 +378,10 @@ TextureImporter:
       name: Anim-JumpOffBike_12
       rect:
         serializedVersion: 2
-        x: 3941
+        x: 3940
         y: 33
-        width: 728
-        height: 754
+        width: 730
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -400,10 +400,10 @@ TextureImporter:
       name: Anim-JumpOffBike_6
       rect:
         serializedVersion: 2
-        x: 1957
-        y: 850
-        width: 728
-        height: 754
+        x: 1988
+        y: 1056
+        width: 730
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -422,10 +422,10 @@ TextureImporter:
       name: Anim-JumpOffBike_11
       rect:
         serializedVersion: 2
-        x: 2346
+        x: 2367
         y: 33
         width: 728
-        height: 754
+        height: 554
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -459,8 +459,8 @@ TextureImporter:
       Anim-JumpOffBike_10: -4621719827692143608
       Anim-JumpOffBike_11: 5407994981668640061
       Anim-JumpOffBike_12: -7682639169340462038
-      Anim-JumpOffBike_13: -2333976502499677425
-      Anim-JumpOffBike_14: 1897011307839839272
+      Anim-JumpOffBike_13: 104399453
+      Anim-JumpOffBike_14: -2118875885
       Anim-JumpOffBike_2: 2205031605065541034
       Anim-JumpOffBike_3: 4063794324522110375
       Anim-JumpOffBike_4: 4168081577351430860
